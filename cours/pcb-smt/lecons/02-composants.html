@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+
+
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -110,3 +112,85 @@
       </p>
 
     </section>
+<section class="components-section">
+  <h2>Les 5 composants à reconnaître</h2>
+
+  <div class="components-grid">
+
+    <article class="component-card">
+      <div class="component-icon">〰️</div>
+      <h3>Résistance</h3>
+      <p>Elle limite le courant électrique dans un circuit.</p>
+    </article>
+
+    <article class="component-card">
+      <div class="component-icon">💡</div>
+      <h3>LED</h3>
+      <p>Elle produit de la lumière lorsqu'elle est correctement alimentée.</p>
+    </article>
+
+    <article class="component-card">
+      <div class="component-icon">🔋</div>
+      <h3>Condensateur</h3>
+      <p>Il peut stocker temporairement de l'énergie électrique.</p>
+    </article>
+
+    <article class="component-card">
+      <div class="component-icon">🔲</div>
+      <h3>Circuit intégré</h3>
+      <p>Il regroupe plusieurs fonctions électroniques dans un même composant.</p>
+    </article>
+
+    <article class="component-card">
+      <div class="component-icon">🔌</div>
+      <h3>Connecteur</h3>
+      <p>Il permet de relier le PCB à d'autres éléments électriques.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+  <p>
+    Quel composant sert à limiter le courant électrique
+    dans un circuit ?
+  </p>
+
+  <div class="quiz-choices">
+    <button type="button" data-answer="wrong">
+      💡 LED
+    </button>
+
+    <button type="button" data-answer="correct">
+      〰️ Résistance
+    </button>
+
+    <button type="button" data-answer="wrong">
+      🔋 Condensateur
+    </button>
+  </div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+          "✅ Bravo ! La résistance limite le courant électrique dans le circuit.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+          "❌ Pas encore. Observe les composants et essaie une autre réponse.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+</script>
