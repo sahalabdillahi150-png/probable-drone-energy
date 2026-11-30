@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Étape 1 - Découvrir le PCB | DEMI VR PCB</title>
+
+  <link rel="stylesheet" href="../../../style.css">
+
+  <style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .lesson-hero h1 {
+      margin: 8px 0 12px;
+    }
+
+    @media (max-width: 700px) {
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+     .pcb-parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .pcb-part {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .pcb-part span {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .pcb-part h3 {
+      margin: 0 0 8px;
+    }
+
+    .pcb-quiz-options,
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pcb-answer,
+    .quiz-answer {
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .pcb-answer:hover,
+    .pcb-answer:focus,
+    .quiz-answer:hover,
+    .quiz-answer:focus {
+      border-color: #1479ff;
+    }
+
+    .activity-feedback,
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--white);
+      font-weight: 700;
+    }
+
+    .activity-feedback.good,
+    .quiz-feedback.good {
+      color: #126b42;
+      background: #e8f8ef;
+    }
+
+    .activity-feedback.bad,
+    .quiz-feedback.bad {
+      color: #8b2c2c;
+      background: #fff0f0;
+    }
+
+    .lesson-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .next-link {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .next-link.unlocked {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 700px) {
+      .pcb-parts {
+        grid-template-columns: 1fr;
+      }
+    } </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+        PCB / SMT · Niveau 1 · Étape 1/8
+      </p>
+
+      <h1>🟩 Découvrir le PCB</h1>
+
+      <p>
+        Un PCB est une carte qui permet de supporter
+        et de relier les composants d'un circuit électronique.
+      </p>
+
+      <p>
+        Dans cette première étape, tu vas apprendre à reconnaître
+        les principales parties visibles d'un PCB avant de passer
+        aux composants et à l'assemblage SMT.
+      </p>
+
+    </section>    
+
+<section class="lesson-block">
+      <h2>👀 Observer un PCB</h2>
+
+      <p>
+        Un PCB contient plusieurs éléments visibles qui permettent
+        de relier et de positionner les composants électroniques.
+      </p>
+
+      <div class="pcb-parts">
+
+        <article class="pcb-part">
+          <span>🟩</span>
+          <h3>La carte</h3>
+          <p>
+            C'est le support principal sur lequel le circuit
+            électronique est construit.
+          </p>
+        </article>
+
+        <article class="pcb-part">
+          <span>🟧</span>
+          <h3>Les pistes</h3>
+          <p>
+            Elles créent les connexions électriques entre
+            différentes parties du circuit.
+          </p>
+        </article>
+
+        <article class="pcb-part">
+          <span>🟨</span>
+          <h3>Les pads</h3>
+          <p>
+            Ce sont les zones conductrices utilisées pour
+            connecter les composants au PCB.
+          </p>
+        </article>
+
+        <article class="pcb-part">
+          <span>⚪</span>
+          <h3>Les vias</h3>
+          <p>
+            Ils permettent de créer une connexion électrique
+            entre différentes couches d'un PCB multicouche.
+          </p>
+        </article>
+
+      </div>
+    </section>
+    <section class="activity">
+      <h2>🎯 À toi de jouer</h2>
+
+      <p>
+        Quel élément permet de créer une connexion électrique
+        entre différentes zones du circuit ?
+      </p>
+
+      <div class="pcb-quiz-options">
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟩 La carte
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="correct">
+          🟧 La piste
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟨 Le pad
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          ⚪ Le via
+        </button>
+
+      </div>
+
+      <div
+        id="activityFeedback"
+        class="activity-feedback"
+        aria-live="polite">
+        Choisis une réponse.
+      </div>
+    </section>
+    <section class="activity">
+      <h2>🎯 À toi de jouer</h2>
+
+      <p>
+        Quel élément permet de créer une connexion électrique
+        entre différentes zones du circuit ?
+      </p>
+
+      <div class="pcb-quiz-options">
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟩 La carte
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="correct">
+          🟧 La piste
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟨 Le pad
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          ⚪ Le via
+        </button>
+
+      </div>
+
+      <div
+        id="activityFeedback"
+        class="activity-feedback"
+        aria-live="polite">
+        Choisis une réponse.
+      </div>
+    </section>    
+<section class="activity">
+      <h2>🎯 À toi de jouer</h2>
+
+      <p>
+        Quel élément permet de créer une connexion électrique
+        entre différentes zones du circuit ?
+      </p>
+
+      <div class="pcb-quiz-options">
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟩 La carte
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="correct">
+          🟧 La piste
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          🟨 Le pad
+        </button>
+
+        <button
+          class="pcb-answer"
+          type="button"
+          data-answer="wrong">
+          ⚪ Le via
+        </button>
+
+      </div>
+
+      <div
+        id="activityFeedback"
+        class="activity-feedback"
+        aria-live="polite">
+        Choisis une réponse.
+      </div>
+    </section>    <section class="lesson-block">
+      <h2>🧠 À retenir</h2>
+
+      <ul>
+        <li>
+          Le PCB sert de support aux composants électroniques.
+        </li>
+
+        <li>
+          Les pistes assurent les connexions électriques
+          entre différentes zones du circuit.
+        </li>
+
+        <li>
+          Les pads sont les surfaces conductrices sur lesquelles
+          les composants peuvent être connectés ou soudés.
+        </li>
+
+        <li>
+          Les vias permettent de relier différentes couches
+          d'un PCB multicouche.
+        </li>
+      </ul>
+    </section>    <section class="lesson-block">
+      <h2>✅ Vérifie tes connaissances</h2>
+
+      <p>
+        Sur un PCB, comment appelle-t-on la zone conductrice
+        sur laquelle un composant peut être connecté ou soudé ?
+      </p>
+
+      <div class="quiz-options">
+
+        <button
+          class="quiz-answer"
+          type="button"
+          data-answer="wrong">
+          A. Une piste
+        </button>
+
+        <button
+          class="quiz-answer"
+          type="button"
+          data-answer="correct">
+          B. Un pad
+        </button>
+
+        <button
+          class="quiz-answer"
+          type="button"
+          data-answer="wrong">
+          C. Un via
+        </button>
+
+      </div>
+
+      <div
+        id="quizFeedback"
+        class="quiz-feedback"
+        aria-live="polite">
+        Choisis une réponse.
+      </div>
+    </section>
+
+    <nav class="lesson-navigation">
+
+      <a
+        class="btn btn-secondary"
+        href="../index.html">
+        ← Parcours PCB / SMT
+      </a>
+
+      <a
+        id="nextLesson"
+        class="btn btn-primary next-link"
+        href="02-composants.html">
+        Étape suivante : reconnaître les composants →
+      </a>
+
+    </nav>
+
+  </div>
+</main><script>
+  const activityAnswers =
+    document.querySelectorAll(".pcb-answer");
+
+  const activityFeedback =
+    document.getElementById("activityFeedback");
+
+  activityAnswers.forEach(function (button) {
+    button.addEventListener("click", function () {
+
+      if (button.dataset.answer === "correct") {
+        activityFeedback.textContent =
+          "✅ Exact ! Les pistes créent les connexions électriques sur le PCB.";
+
+        activityFeedback.className =
+          "activity-feedback good";
+      } else {
+        activityFeedback.textContent =
+          "❌ Pas encore. Observe les quatre parties du PCB puis réessaie.";
+
+        activityFeedback.className =
+          "activity-feedback bad";
+      }
+
+    });
+  });
+
+  const quizAnswers =
+    document.querySelectorAll(".quiz-answer");
+
+  const quizFeedback =
+    document.getElementById("quizFeedback");
+
+  const nextLesson =
+    document.getElementById("nextLesson");
+
+  quizAnswers.forEach(function (button) {
+    button.addEventListener("click", function () {
+
+      if (button.dataset.answer === "correct") {
+        quizFeedback.textContent =
+          "✅ Bonne réponse ! Un pad est une zone conductrice destinée à connecter ou souder un composant.";
+
+        quizFeedback.className =
+          "quiz-feedback good";
+
+        nextLesson.classList.add("unlocked");
+      } else {
+        quizFeedback.textContent =
+          "❌ Pas encore. Relis la partie « À retenir » puis essaie de nouveau.";
+
+        quizFeedback.className =
+          "quiz-feedback bad";
+      }
+
+    });
+  });
+</script>
+
+</body>
+</html>
