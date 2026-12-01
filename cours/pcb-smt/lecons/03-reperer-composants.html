@@ -10,7 +10,8 @@
 
   <link rel="stylesheet" href="../../../style.css">
 
-  <style>
+ 
+<style>
     .lesson-page {
       padding: 48px 0 80px;
     }
@@ -72,7 +73,37 @@
         padding: 22px;
       }
     }
-  </style>
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+  font-
+ </style>
 </head>
 
 <body>
@@ -150,6 +181,35 @@
   </div>
 </section>
 
+<section class="pcb-training">
+  <h2>🔬 Observe le PCB</h2>
+  <p>
+    Repère les composants grâce à leur référence inscrite sur la carte.
+  </p>
+
+  <div class="pcb-board">
+    <button type="button" class="pcb-component" data-ref="R1">
+      R1 · Résistance
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="C1">
+      C1 · Condensateur
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="LED1">
+      LED1 · LED
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="U1">
+      U1 · Circuit intégré
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="J1">
+      J1 · Connecteur
+    </button>
+  </div>
+</section>
+
 <section class="quiz-section">
   <h2>🎯 À toi de jouer</h2>
 
@@ -192,4 +252,23 @@
 
     });
   });
-</script>
+// Interaction avec les composants du PCB
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    // Remet tous les composants dans leur état normal
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    // Met en évidence le composant sélectionné
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    alert("Composant sélectionné : " + reference);
+  });
+});</script>
