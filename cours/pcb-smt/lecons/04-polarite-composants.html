@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>Étape 4 - Comprendre la polarité des composants | DEMI VR PCB</title>
+
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+  font-
+ </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+        PCB / SMT · Niveau 1 · Étape 4/8
+      </p>
+
+    <h1>🔋 Comprendre la polarité des composants</h1>
+
+<p>
+  Certains composants électroniques doivent être orientés dans le bon sens.
+  Dans cette leçon, tu vas apprendre à reconnaître leur polarité
+  avant de les placer sur un PCB.
+</p>
+
+      <p>
+        Dans cette étape, tu vas identifier cinq familles simples
+        que nous retrouverons ensuite dans les exercices PCB et VR.
+      </p>
+
+    </section>
+<section class="components-section">
+  <h2>➕➖ Quels composants ont une polarité ?</h2>
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">〰️</div>
+  <h3>Résistance</h3>
+  <p>
+    ✅ Non polarisée : une résistance classique peut être montée
+    dans les deux sens sur le PCB.
+  </p>
+</article>
+
+ <article class="component-card">
+  <div class="component-icon">💡</div>
+  <h3>LED</h3>
+  <p>
+    ⚠️ Polarisée : la LED possède une anode (+) et une cathode (-).
+    Son sens de montage doit être respecté.
+  </p>
+</article>
+
+   <article class="component-card">
+  <div class="component-icon">🔋</div>
+  <h3>Condensateur polarisé</h3>
+  <p>
+    ⚠️ Polarisé : le côté positif (+) et le côté négatif (-)
+    doivent être respectés lors du montage sur le PCB.
+  </p>
+</article>
+
+    <article class="component-card">
+  <div class="component-icon">🔲</div>
+  <h3>Circuit intégré</h3>
+  <p>
+    ⚠️ Orienté : un circuit intégré doit être placé dans le bon sens.
+    Le repère de la broche 1 permet de vérifier son orientation sur le PCB.
+  </p>
+</article>
+
+    <article class="component-card">
+  <div class="component-icon">🔌</div>
+  <h3>Connecteur</h3>
+  <p>
+    ↔️ Orientation à vérifier : certains connecteurs possèdent
+    un détrompeur ou un sens de montage à respecter sur le PCB.
+  </p>
+</article>
+
+  </div>
+</section>
+
+<section class="pcb-training">
+  <h2>🔋 Exercice de polarité</h2>
+  <p>
+  Observe les composants et identifie ceux dont
+  le sens de montage doit être respecté.
+</p>
+
+ <div class="pcb-mission">
+🎯 Trouve un composant <strong id="pcb-target">polarisé</strong></div>
+
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+    <button type="button" class="pcb-component" data-ref="R1">
+      R1 · Résistance
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="C1">
+      C1 · Condensateur
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="LED1">
+      LED1 · LED
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="U1">
+      U1 · Circuit intégré
+    </button>
+
+    <button type="button" class="pcb-component" data-ref="J1">
+      J1 · Connecteur
+    </button>
+  </div>
+</section>
+
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+  <p>
+  Sur un PCB, quel repère indique généralement une résistance ?
+</p>
+
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+    C1
+  </button>
+
+  <button type="button" data-answer="correct">
+    R1
+  </button>
+
+  <button type="button" data-answer="wrong">
+    LED1
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+          "✅ Bravo ! R1 est le repère utilisé pour identifier une résistance sur le PCB.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+          "❌ Pas encore. Observe le repère et essaie une autre réponse.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "R1";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+      if (currentTarget === "R1") {
+        currentTarget = "C1";
+      } else if (currentTarget === "C1") {
+        currentTarget = "LED1";
+      } else if (currentTarget === "LED1") {
+        currentTarget = "U1";
+      } else if (currentTarget === "U1") {
+        currentTarget = "J1";
+      }
+else if (currentTarget === "J1") {
+  pcbFeedback.textContent =
+    "🏆 Exercice terminé ! Tu as repéré tous les composants.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Terminé";
+  return;
+}
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
+  });
+});
+</script>
