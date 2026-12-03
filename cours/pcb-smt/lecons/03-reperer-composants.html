@@ -291,7 +291,13 @@ pcbComponents.forEach((component) => {
       } else if (currentTarget === "U1") {
         currentTarget = "J1";
       }
-
+else if (currentTarget === "J1") {
+  pcbFeedback.textContent =
+    "🏆 Exercice terminé ! Tu as repéré tous les composants.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Terminé";
+  return;
+}
       pcbTarget.textContent = currentTarget;
     } else {
       pcbFeedback.textContent =
