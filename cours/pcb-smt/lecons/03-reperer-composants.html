@@ -187,7 +187,13 @@
     Repère les composants grâce à leur référence inscrite sur la carte.
   </p>
 
-  <div class="pcb-board">
+ <div class="pcb-mission">
+  🎯 Trouve <strong id="pcb-target">R1</strong> sur le PCB
+</div>
+
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
     <button type="button" class="pcb-component" data-ref="R1">
       R1 · Résistance
     </button>
@@ -253,22 +259,45 @@
     });
   });
 // Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
 const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "R1";
 
 pcbComponents.forEach((component) => {
   component.addEventListener("click", () => {
-    // Remet tous les composants dans leur état normal
     pcbComponents.forEach((item) => {
       item.style.background = "#20252b";
       item.style.borderColor = "#d7b84a";
     });
 
-    // Met en évidence le composant sélectionné
     component.style.background = "#0b7a53";
     component.style.borderColor = "#ffffff";
 
     const reference = component.dataset.ref;
 
-    alert("Composant sélectionné : " + reference);
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+      if (currentTarget === "R1") {
+        currentTarget = "C1";
+      } else if (currentTarget === "C1") {
+        currentTarget = "LED1";
+      } else if (currentTarget === "LED1") {
+        currentTarget = "U1";
+      } else if (currentTarget === "U1") {
+        currentTarget = "J1";
+      }
+
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
   });
-});</script>
+});
+</script>
