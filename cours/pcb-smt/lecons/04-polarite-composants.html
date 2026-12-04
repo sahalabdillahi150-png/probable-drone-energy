@@ -232,21 +232,21 @@
 <section class="quiz-section">
   <h2>🎯 À toi de jouer</h2>
 
-  <p>
-  Sur un PCB, quel repère indique généralement une résistance ?
+ <p>
+  Quel composant possède une anode (+) et une cathode (-) ?
 </p>
 
 <div class="quiz-choices">
   <button type="button" data-answer="wrong">
-    C1
+    Résistance
   </button>
 
   <button type="button" data-answer="correct">
-    R1
+    LED
   </button>
 
   <button type="button" data-answer="wrong">
-    LED1
+    Connecteur
   </button>
 </div>
 
@@ -261,11 +261,11 @@
 
       if (button.dataset.answer === "correct") {
         quizResult.textContent =
-          "✅ Bravo ! R1 est le repère utilisé pour identifier une résistance sur le PCB.";
+          "✅ Bravo ! La LED possède une anode (+) et une cathode (-).";
         quizResult.style.color = "#16803c";
       } else {
         quizResult.textContent =
-          "❌ Pas encore. Observe le repère et essaie une autre réponse.";
+         "❌ Pas encore. Réfléchis à la polarité et essaie une autre réponse.";
         quizResult.style.color = "#c0392b";
       }
 
