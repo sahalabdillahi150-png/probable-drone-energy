@@ -276,7 +276,7 @@ const pcbTarget = document.getElementById("pcb-target");
 const pcbFeedback = document.getElementById("pcb-feedback");
 const pcbComponents = document.querySelectorAll(".pcb-component");
 
-let currentTarget = "R1";
+let currentTarget = "LED1";
 
 pcbComponents.forEach((component) => {
   component.addEventListener("click", () => {
@@ -298,9 +298,9 @@ pcbComponents.forEach((component) => {
       if (currentTarget === "R1") {
         currentTarget = "C1";
       } else if (currentTarget === "C1") {
-        currentTarget = "LED1";
-      } else if (currentTarget === "LED1") {
         currentTarget = "U1";
+      } else if (currentTarget === "LED1") {
+       currentTarget = "C1";
       } else if (currentTarget === "U1") {
         currentTarget = "J1";
       }
