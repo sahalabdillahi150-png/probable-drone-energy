@@ -236,20 +236,21 @@
   <h2>🎯 À toi de jouer</h2>
 
  <p>
-  Quel composant possède une anode (+) et une cathode (-) ?
+  Avant de valider le placement d'un composant sur le PCB,
+  que faut-il vérifier ?
 </p>
 
 <div class="quiz-choices">
   <button type="button" data-answer="wrong">
-    Résistance
+    Seulement la couleur du composant
   </button>
 
   <button type="button" data-answer="correct">
-    LED
+    L'empreinte, l'orientation et l'alignement
   </button>
 
   <button type="button" data-answer="wrong">
-    Connecteur
+    Seulement la taille du PCB
   </button>
 </div>
 
@@ -264,11 +265,11 @@
 
       if (button.dataset.answer === "correct") {
         quizResult.textContent =
-          "✅ Bravo ! La LED possède une anode (+) et une cathode (-).";
+         "✅ Bravo ! Vérifie toujours l'empreinte, l'orientation et l'alignement avant de valider le placement.";
         quizResult.style.color = "#16803c";
       } else {
         quizResult.textContent =
-         "❌ Pas encore. Réfléchis à la polarité et essaie une autre réponse.";
+         "❌ Pas encore. Pense à l'empreinte, à l'orientation et à l'alignement.";
         quizResult.style.color = "#c0392b";
       }
 
