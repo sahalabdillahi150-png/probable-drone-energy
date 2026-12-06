@@ -661,7 +661,7 @@ track.position.set(
 }
 
 // Piste entre la résistance et la LED
-createTrack(
+const track1 =createTrack(
   0.12,
   0.012,
   0.01,
@@ -669,7 +669,7 @@ createTrack(
 );
 
 // Piste d'entrée vers la résistance
-createTrack(
+const track2 = createTrack(
   0.11,
   0.012,
   -0.20,
@@ -677,7 +677,7 @@ createTrack(
 );
 
 // Piste de sortie après la LED
-createTrack(
+const track3 = createTrack(
   0.10,
   0.012,
   0.22,
@@ -786,6 +786,9 @@ scene.add(pcbAssembly);
 // Regrouper les éléments principaux du PCB
 // tout en conservant leur position actuelle.
 pcbAssembly.attach(pcb);
+pcbAssembly.attach(track1);
+pcbAssembly.attach(track2);
+pcbAssembly.attach(track3);
 pcbAssembly.attach(resistor);
 pcbAssembly.attach(led);
 pcbAssembly.attach(powerConnector);
