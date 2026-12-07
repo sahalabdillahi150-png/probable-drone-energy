@@ -421,6 +421,9 @@ table.position.set(0, 1.00, -0.95);
 
   scene.add(table);
 
+// Ensemble PCB manipulable
+const pcbAssembly = new THREE.Group();
+scene.add(pcbAssembly);
   // PCB pédagogique
   const pcbGeometry =
  new THREE.BoxGeometry(0.55, 0.025, 0.35);
@@ -440,7 +443,7 @@ table.position.set(0, 1.00, -0.95);
 
  pcb.position.set(0, 1.055, -0.95);
 
-  scene.add(pcb);
+  pcbAssembly.add(pcb);
 // Résistance 3D
 const resistor = new THREE.Group();
 
@@ -655,7 +658,8 @@ track.position.set(
   z
 );
 
-  scene.add(track);
+  pcbAssembly.add(track);
+
 
   return track;
 }
@@ -779,16 +783,13 @@ powerConnector.traverse(function (child) {
 });
 
   // ===== ENSEMBLE PCB MANIPULABLE =====
-const pcbAssembly = new THREE.Group();
+
 pcbAssembly.name = "pcbAssembly";
-scene.add(pcbAssembly);
+
 
 // Regrouper les éléments principaux du PCB
 // tout en conservant leur position actuelle.
-pcbAssembly.attach(pcb);
-pcbAssembly.attach(track1);
-pcbAssembly.attach(track2);
-pcbAssembly.attach(track3);
+
 pcbAssembly.attach(resistor);
 pcbAssembly.attach(led);
 pcbAssembly.attach(powerConnector);
