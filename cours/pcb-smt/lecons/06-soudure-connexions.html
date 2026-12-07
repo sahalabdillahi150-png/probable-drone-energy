@@ -233,21 +233,21 @@
   <h2>🎯 À toi de jouer</h2>
 
  <p>
-  Avant de valider le placement d'un composant sur le PCB,
-  que faut-il vérifier ?
+  Quel élément permet de relier électriquement
+  la broche du composant à la pastille du PCB ?
 </p>
 
 <div class="quiz-choices">
   <button type="button" data-answer="wrong">
-    Seulement la couleur du composant
+    Seulement l'empreinte du composant
   </button>
 
   <button type="button" data-answer="correct">
-    L'empreinte, l'orientation et l'alignement
+    Le point de soudure
   </button>
 
   <button type="button" data-answer="wrong">
-    Seulement la taille du PCB
+    Seulement la couleur du PCB
   </button>
 </div>
 
@@ -262,11 +262,11 @@
 
       if (button.dataset.answer === "correct") {
         quizResult.textContent =
-         "✅ Bravo ! Vérifie toujours l'empreinte, l'orientation et l'alignement avant de valider le placement.";
+         "✅ Bravo ! Le point de soudure relie la broche du composant à la pastille du PCB.";
         quizResult.style.color = "#16803c";
       } else {
         quizResult.textContent =
-         "❌ Pas encore. Pense à l'empreinte, à l'orientation et à l'alignement.";
+       "❌ Pas encore. Réfléchis à ce qui assure la connexion entre la broche et la pastille.";
         quizResult.style.color = "#c0392b";
       }
 
@@ -307,7 +307,7 @@ pcbComponents.forEach((component) => {
       }
 else if (currentTarget === "CHECK") { 
   pcbFeedback.textContent =
-    "🏆 Exercice terminé ! Tu as repéré tous les composants.";
+    "🏆 Exercice terminé ! Tu as identifié toutes les étapes d'une bonne connexion soudée.";
   pcbFeedback.style.color = "#16803c";
   pcbTarget.textContent = "Terminé";
   return;
