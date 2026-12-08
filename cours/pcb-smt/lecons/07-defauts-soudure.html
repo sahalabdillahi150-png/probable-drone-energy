@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Étape 7 - Reconnaître les défauts de soudure | DEMI VR PCB</title>
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+  font-
+ </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+        PCB / SMT · Niveau 1 · Étape 7/8
+      </p>
+
+   <h1>🔎 Reconnaître les défauts de soudure</h1>
+
+<p>
+  Maintenant que tu comprends comment une soudure crée
+  une connexion électrique, tu vas apprendre à reconnaître
+  les principaux défauts qui peuvent rendre cette connexion
+  fragile ou incorrecte.
+</p>
+<p>
+  Dans cette étape, tu vas apprendre à distinguer
+  une bonne soudure d'une soudure insuffisante,
+  d'un excès de soudure ou d'un pont de soudure,
+  puis effectuer un contrôle visuel avant validation.
+</p>
+
+<h2>🔎 Quels défauts faut-il repérer ?</h2>
+
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">✅</div>
+  <h3>Bonne soudure</h3>
+  <p>
+    Une bonne soudure relie correctement la broche à la pastille
+    et assure une connexion électrique stable.
+  </p>
+</article>
+
+ <article class="component-card">
+  <div class="component-icon">⚠️</div>
+  <h3>Soudure insuffisante</h3>
+  <p>
+    Une soudure insuffisante peut mal relier la broche à la pastille
+    et provoquer une connexion électrique peu fiable.
+  </p>
+</article>
+
+  <article class="component-card">
+  <div class="component-icon">🔴</div>
+  <h3>Excès de soudure</h3>
+  <p>
+    Un excès de soudure peut masquer la connexion
+    et augmenter le risque de contact avec une zone voisine.
+  </p>
+</article>
+
+   <article class="component-card">
+  <div class="component-icon">🌉</div>
+  <h3>Pont de soudure</h3>
+  <p>
+    Un pont de soudure relie involontairement deux zones conductrices
+    voisines et peut créer une connexion électrique indésirable.
+  </p>
+</article>
+
+   <article class="component-card">
+  <div class="component-icon">🔎</div>
+  <h3>Contrôle visuel</h3>
+  <p>
+    Avant de valider la soudure, vérifie son aspect,
+    la liaison avec la pastille et l'absence de pont
+    ou d'excès de soudure.
+  </p>
+</article>
+
+  </div>
+</section>
+
+<section class="pcb-training">
+<h2>🔎 Exercice de diagnostic</h2>
+<p>
+  Observe les différents types de soudure et identifie
+  les défauts avant de valider la connexion.
+</p>
+
+ <div class="pcb-mission">
+  🎯 Identifie le type de soudure :
+  <strong id="pcb-target">Bonne soudure</strong>
+</div>
+
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+  <button type="button" class="pcb-component" data-ref="GOOD">
+    ✅ Bonne soudure
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="LOW">
+    ⚠️ Soudure insuffisante
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="EXCESS">
+    🔴 Excès de soudure
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="BRIDGE">
+    🌉 Pont de soudure
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="CHECK">
+    🔎 Contrôle visuel
+  </button>
+</div>
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+ <p>
+  Quel élément permet de relier électriquement
+  la broche du composant à la pastille du PCB ?
+</p>
+
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+    Seulement l'empreinte du composant
+  </button>
+
+  <button type="button" data-answer="correct">
+    Le point de soudure
+  </button>
+
+  <button type="button" data-answer="wrong">
+    Seulement la couleur du PCB
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+         "✅ Bravo ! Le point de soudure relie la broche du composant à la pastille du PCB.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+       "❌ Pas encore. Réfléchis à ce qui assure la connexion entre la broche et la pastille.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "GOOD";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+if (currentTarget === "GOOD") {
+  currentTarget = "LOW";
+      } else if (currentTarget === "LOW") {
+  currentTarget = "EXCESS";
+      } else if (currentTarget === "EXCESS") {
+  currentTarget = "BRIDGE";
+     } else if (currentTarget === "BRIDGE") {
+  currentTarget = "CHECK";
+      }
+else if (currentTarget === "CHECK") { 
+  pcbFeedback.textContent =
+    "🏆 Exercice terminé ! Tu as identifié toutes les étapes d'une bonne connexion soudée.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Terminé";
+  return;
+}
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
+  });
+});
+</script>
