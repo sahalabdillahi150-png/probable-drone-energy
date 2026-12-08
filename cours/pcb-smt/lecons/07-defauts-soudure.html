@@ -233,22 +233,22 @@
 <section class="quiz-section">
   <h2>🎯 À toi de jouer</h2>
 
- <p>
-  Quel élément permet de relier électriquement
-  la broche du composant à la pastille du PCB ?
+<p>
+  Quel défaut peut relier involontairement
+  deux zones conductrices voisines ?
 </p>
 
 <div class="quiz-choices">
   <button type="button" data-answer="wrong">
-    Seulement l'empreinte du composant
+    Une soudure insuffisante
   </button>
 
   <button type="button" data-answer="correct">
-    Le point de soudure
+    Un pont de soudure
   </button>
 
   <button type="button" data-answer="wrong">
-    Seulement la couleur du PCB
+    Un contrôle visuel
   </button>
 </div>
 
@@ -263,11 +263,11 @@
 
       if (button.dataset.answer === "correct") {
         quizResult.textContent =
-         "✅ Bravo ! Le point de soudure relie la broche du composant à la pastille du PCB.";
+         "✅ Bravo ! Un pont de soudure peut relier involontairement deux zones conductrices voisines.";
         quizResult.style.color = "#16803c";
       } else {
         quizResult.textContent =
-       "❌ Pas encore. Réfléchis à ce qui assure la connexion entre la broche et la pastille.";
+       "❌ Pas encore. Observe les différents défauts de soudure et essaie une autre réponse.";
         quizResult.style.color = "#c0392b";
       }
 
