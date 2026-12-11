@@ -240,7 +240,8 @@ from "three/addons/controls/OrbitControls.js";
 
 import { VRButton }
   from "three/addons/webxr/VRButton.js";
-    
+import { XRHandModelFactory }
+  from "three/addons/webxr/XRHandModelFactory.js";
 
   const canvas = document.getElementById("scene");
 
@@ -278,8 +279,10 @@ import { VRButton }
 renderer.xr.enabled = true;
 
 // Ajouter le bouton d'entrée en VR
-const vrButton =
-  VRButton.createButton(renderer);
+ const vrButton =
+  VRButton.createButton(renderer, {
+    optionalFeatures: ["hand-tracking"]
+  });
 
 document.body.appendChild(vrButton); // Contrôleurs WebXR du Meta Quest
 const controller1 =
@@ -290,7 +293,15 @@ const controller2 =
 
 scene.add(controller1);
 scene.add(controller2);
-// Gâchettes des contrôleurs VR : déclenchement dès l'appui
+const hand1 = renderer.xr.getHand(0);
+const hand2 = renderer.xr.getHand(1);
+const handModelFactory = new XRHandModelFactory();
+const handModel1 = handModelFactory.createHandModel(hand1, "mesh");
+hand1.add(handModel1);
+const handModel2 = handModelFactory.createHandModel(hand2, "mesh");
+hand2.add(handModel2);
+scene.add(hand1);
+scene.add(hand2);
 function registerXRController(controller, label) {
   controller.addEventListener("connected", function () {
     updateVRStatus(label + " connecté · vise un composant puis appuie");
