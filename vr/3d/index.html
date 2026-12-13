@@ -296,7 +296,7 @@ scene.add(controller2);
 const hand1 = renderer.xr.getHand(0);
 const hand2 = renderer.xr.getHand(1);
 const handModelFactory = new XRHandModelFactory();
-const handModel1 = handModelFactory.createHandModel(hand1, "mesh");
+const handModel1 = handModelFactory.createHandModel(hand1, "spheres");
 hand1.add(handModel1);
 const handModel2 = handModelFactory.createHandModel(hand2, "mesh");
 hand2.add(handModel2);
