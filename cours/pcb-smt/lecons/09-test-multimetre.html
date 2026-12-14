@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Étape 9 - Tester le PCB au multimètre | DEMI VR PCB</title>
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+} </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+PCB / SMT • Niveau 1 • Étape 9
+      </p>
+
+<h1>⚡ Tester le PCB au multimètre</h1>
+<p>
+  Maintenant que ton PCB est assemblé et contrôlé visuellement,
+  tu vas apprendre à utiliser un multimètre pour tester
+  les connexions électriques de la carte.
+</p>
+<p>
+  Dans cette étape, tu vas utiliser le mode continuité du multimètre
+  pour vérifier les pistes du PCB, détecter une connexion interrompue
+  et repérer un éventuel court-circuit.
+</p>
+
+<h2>🔧 À quoi sert le multimètre ?</h2>
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">👁️</div>
+<h3>Mode continuité</h3>  <p>
+  Le mode continuité permet de vérifier si deux points
+  du PCB sont correctement reliés électriquement.
+</p>
+</article>
+
+ <article class="component-card">
+  <div class="component-icon">🧩</div>
+<h3>Pointes de mesure</h3>  <p>
+  Place les deux pointes du multimètre sur les points
+  du circuit que tu souhaites tester.
+</p>
+</article>
+
+  <article class="component-card">
+  <div class="component-icon">🔥</div>
+<h3>Circuit ouvert</h3> <p>
+  Un circuit ouvert indique que la connexion électrique
+  entre deux points est interrompue.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">⚡</div>
+<h3>Court-circuit</h3>  <p>
+  Un court-circuit indique qu'une connexion électrique
+  existe entre deux points qui ne devraient pas être reliés.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">✅</div>
+<h3>Test réussi</h3>  <p>
+  Si les mesures sont correctes et qu'aucun court-circuit
+  n'est détecté, le PCB peut passer à l'étape suivante.
+</p>
+</article>
+
+
+  </div>
+</section>
+
+<section class="pcb-training">
+<h2>🎯 Exercice pratique au multimètre</h2><p>
+  Utilise le multimètre pour effectuer les contrôles électriques
+  du PCB et identifier correctement chaque situation.
+</p>
+
+<div class="pcb-mission">
+  🎯 Effectue le contrôle :
+<strong id="pcb-target">Mode continuité</strong></div>
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+  <button type="button" class="pcb-component" data-ref="CONTINUITY">
+🔔 Mode continuité  </button>
+
+  <button type="button" class="pcb-component"data-ref="PROBES"">
+🔴⚫ Pointes de mesure  </button>
+
+  <button type="button" class="pcb-component" data-ref="OPEN_CIRCUIT">
+🔌 Circuit ouvert  </button>
+
+  <button type="button" class="pcb-component" data-ref="SHORT_CIRCUIT">
+⚠️ Court-circuit  </button>
+
+  <button type="button" class="pcb-component" data-ref="TEST_SUCCESS">
+✅ Test réussi  </button>
+</div>
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+<p>
+  Que peut indiquer le multimètre si deux points
+  qui ne devraient pas être reliés présentent une continuité ?
+</p>
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+    Un circuit ouvert
+  </button>
+
+  <button type="button" data-answer="correct">
+   Un court-circuit
+  </button>
+
+  <button type="button" data-answer="wrong">
+   Une piste correctement connectée
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+         "✅ Bravo ! Une continuité entre deux points qui ne devraient pas être reliés peut indiquer un court-circuit.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+       "❌ Pas encore. Réfléchis à ce que signifie une continuité entre deux points qui ne devraient pas être reliés.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "CONTINUITY";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+if (currentTarget === "CONTINUITY") {
+  currentTarget = "PROBES";
+      } else if (currentTarget === "PROBES") {
+  currentTarget = "OPEN_CIRCUIT";
+     } else if (currentTarget === "OPEN_CIRCUIT") {
+  currentTarget = "SHORT_CIRCUIT";
+    } else if (currentTarget === "SHORT_CIRCUIT") {
+  currentTarget = "TEST_SUCCESS";
+      }else if (currentTarget === "TEST_SUCCESS") {
+  pcbFeedback.textContent =
+   "🏆 Test électrique terminé ! Tu as validé toutes les étapes du contrôle au multimètre.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Test électrique terminé";
+  return;
+}
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
+  });
+});
+</script>

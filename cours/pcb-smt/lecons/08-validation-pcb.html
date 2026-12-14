@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Étape 8 - Valider et tester un PCB assemblé | DEMI VR PCB</title>
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+  font-
+ </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+        PCB / SMT · Niveau 1 · Étape 8/8
+      </p>
+
+   <h1>🏆 Valider et tester un PCB assemblé</h1>
+
+<p>
+  Maintenant que tu sais reconnaître les composants,
+  vérifier leur placement et identifier les défauts de soudure,
+  tu vas apprendre à contrôler l'ensemble du PCB
+  avant sa validation finale.
+</p>
+<p>
+  Dans cette dernière étape, tu vas effectuer un contrôle final :
+  vérifier les composants, les soudures et les connexions,
+  puis confirmer que le PCB est prêt à être validé et testé.
+</p>
+
+<h2>✅ Que faut-il vérifier avant de valider le PCB ?</h2>
+
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">👁️</div>
+  <h3>Inspection visuelle</h3>
+  <p>
+    Observe l'ensemble du PCB et vérifie qu'aucun composant,
+    aucune piste ou zone de soudure ne présente d'anomalie visible.
+  </p>
+</article>
+
+ <article class="component-card">
+  <div class="component-icon">🧩</div>
+  <h3>Composants</h3>
+  <p>
+    Vérifie que chaque composant est présent,
+    correctement placé et orienté sur son empreinte.
+  </p>
+</article>
+
+  <article class="component-card">
+  <div class="component-icon">🔥</div>
+  <h3>Soudures</h3>
+  <p>
+    Vérifie que chaque point de soudure relie correctement
+    la broche à la pastille, sans défaut visible ni pont de soudure.
+  </p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">⚡</div>
+  <h3>Connexions</h3>
+  <p>
+    Vérifie que les pistes et les points de soudure assurent
+    les bonnes connexions électriques, sans court-circuit visible.
+  </p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">✅</div>
+  <h3>Validation finale</h3>
+  <p>
+  Effectue les derniers contrôles du PCB dans le bon ordre
+  avant de confirmer sa validation finale.
+</p>
+</article>
+
+
+  </div>
+</section>
+
+<section class="pcb-training">
+<h2>🏆 Exercice de validation finale</h2>
+<p>
+  Effectue les derniers contrôles du PCB dans le bon ordre
+  avant de confirmer sa validation finale.
+</p>
+
+<div class="pcb-mission">
+  🎯 Effectue le contrôle :
+  <strong id="pcb-target">Inspection visuelle</strong>
+</div>
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+  <button type="button" class="pcb-component" data-ref="INSPECTION">
+    👁️ Inspection visuelle
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="COMPONENTS">
+    🧩 Composants
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="SOLDER">
+    🔥 Soudures
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="CONNECTIONS">
+    ⚡ Connexions
+  </button>
+
+  <button type="button" class="pcb-component" data-ref="VALIDATION">
+    ✅ Validation finale
+  </button>
+</div>
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+<p>
+  Quel défaut peut relier involontairement
+  deux zones conductrices voisines ?
+</p>
+
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+    Une soudure insuffisante
+  </button>
+
+  <button type="button" data-answer="correct">
+    Un pont de soudure
+  </button>
+
+  <button type="button" data-answer="wrong">
+    Un contrôle visuel
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+         "✅ Bravo ! Un pont de soudure peut relier involontairement deux zones conductrices voisines.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+       "❌ Pas encore. Observe les différents défauts de soudure et essaie une autre réponse.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "INSPECTION";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+if (currentTarget === "INSPECTION") {
+  currentTarget = "COMPONENTS";
+      } else if (currentTarget === "COMPONENTS") {
+  currentTarget = "SOLDER";
+     } else if (currentTarget === "SOLDER") {
+  currentTarget = "CONNECTIONS";
+    } else if (currentTarget === "CONNECTIONS") {
+  currentTarget = "VALIDATION";
+      }else if (currentTarget === "VALIDATION") {
+  pcbFeedback.textContent =
+   "🏆 Niveau 1 terminé ! Tu as validé toutes les étapes du contrôle final du PCB.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Niveau 1 terminé";
+  return;
+}
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
+  });
+});
+</script>
