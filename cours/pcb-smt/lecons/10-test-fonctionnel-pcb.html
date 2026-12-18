@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Étape 10 - Première mise sous tension et test fonctionnel du PCB | DEMI VR PCB</title>
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+} </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+PCB / SMT • Niveau 1 • Étape 10
+      </p>
+
+<h1>⚡ Première mise sous tension et test fonctionnel du PCB</h1>
+<p>
+  Maintenant que ton PCB a été contrôlé visuellement
+  et vérifié au multimètre, tu vas apprendre à le mettre
+  sous tension en toute sécurité.
+</p>
+<p>
+  Dans cette étape, tu vas alimenter le PCB, observer son comportement
+  et vérifier que le circuit fonctionne correctement après sa mise sous tension.
+</p>
+
+<h2>⚡ Que vérifier lors de la mise sous tension ?</h2>
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">👁️</div>
+<h3>Contrôle avant alimentation</h3>  <p>
+  Avant d'alimenter le PCB, vérifie une dernière fois
+  qu'aucun court-circuit n'est présent et que les connexions
+  d'alimentation sont correctement identifiées.
+</p>
+</article>
+
+ <h3>Brancher l’alimentation</h3>
+  <div class="component-icon">🧩</div>
+
+<p>
+  Branche l’alimentation sur le connecteur prévu du PCB
+  en respectant la tension et la polarité attendues.
+</p>
+</article>
+
+  <article class="component-card">
+  <div class="component-icon">🔥</div>
+<h3>Mise sous tension</h3>
+  Mets le PCB sous tension et surveille immédiatement
+  son comportement afin de détecter toute anomalie.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">⚡</div>
+<h3>Observer le circuit</h3>
+ <p>
+  Observe les LED et le comportement général du PCB
+  afin de vérifier que le circuit réagit comme prévu.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">✅</div>
+<h3>Test réussi</h3>  <p>
+  Si le PCB démarre correctement et que le circuit
+  réagit comme prévu, le test fonctionnel est validé.
+</p>
+</article>
+
+
+  </div>
+</section>
+
+<section class="pcb-training">
+<h2>🎯 Exercice pratique de mise sous tension</h2>
+<p>
+  Suis les étapes de mise sous tension du PCB
+  et vérifie son comportement jusqu’au test fonctionnel final.
+</p>
+
+<div class="pcb-mission">
+  🎯 Effectue le contrôle :
+<strong id="pcb-target">Contrôle avant alimentation</strong>
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+  <button type="button" class="pcb-component" data-ref="PRE_POWER_CHECK">
+🔍 Contrôle avant alimentation </button>
+
+  <button type="button" class="pcb-component" data-ref="POWER_CONNECT"">
+🔌 Brancher l’alimentation  </button>
+
+  <button type="button" class="pcb-component" data-ref="POWER_ON">
+⚡ Mise sous tension  </button>
+
+  <button type="button" class="pcb-component" data-ref="OBSERVE_CIRCUIT">
+👀 Observer le circuit  </button>
+
+  <button type="button" class="pcb-component" data-ref="TEST_SUCCESS">
+✅ Test réussi  </button>
+</div>
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+<p>
+  Que faut-il vérifier avant de mettre
+  un PCB sous tension pour la première fois ?
+</p>
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+   La couleur des composants
+  </button>
+
+  <button type="button" data-answer="correct">
+   L'absence de court-circuit et la bonne polarité de l'alimentation
+  </button>
+
+  <button type="button" data-answer="wrong">
+   La taille du PCB
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+         "✅ Bravo ! Avant la mise sous tension, il faut vérifier l'absence de court-circuit et respecter la polarité de l'alimentation.";
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+       "❌ Pas encore. Avant d'alimenter un PCB, vérifie l'absence de court-circuit, la tension prévue et la polarité de l'alimentation.";
+        quizResult.style.color = "#c0392b";
+      }
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "PRE_POWER_CHECK";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+        "✅ Bravo ! Tu as trouvé " + currentTarget + ".";
+      pcbFeedback.style.color = "#16803c";
+
+if (currentTarget === "PRE_POWER_CHECK") {
+ currentTarget = "POWER_CONNECT";
+      } else if (currentTarget === "POWER_CONNECT") {
+  currentTarget = "POWER_ON";;
+    } else if (currentTarget === "POWER_ON") {
+currentTarget = "OBSERVE_CIRCUIT";
+   } else if (currentTarget === "OBSERVE_CIRCUIT") {
+  currentTarget = "TEST_SUCCESS";
+      }else if (currentTarget === "TEST_SUCCESS") {
+  pcbFeedback.textContent =
+   "🏆 Test fonctionnel terminé ! Tu as validé toutes les étapes de mise sous tension du PCB.";
+  pcbFeedback.style.color = "#16803c";
+  pcbTarget.textContent = "Test fonctionnel terminé";
+  return;
+}
+      pcbTarget.textContent = currentTarget;
+    } else {
+      pcbFeedback.textContent =
+        "❌ Ce n'est pas le bon composant. Trouve " + currentTarget + ".";
+      pcbFeedback.style.color = "#c0392b";
+    }
+  });
+});
+</script>
