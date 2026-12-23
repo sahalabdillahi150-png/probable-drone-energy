@@ -894,14 +894,28 @@ function checkHandJoints(hand) {
   const thumb = hand.joints["thumb-tip"];
   const index = hand.joints["index-finger-tip"];
 
-  if (!thumb || !index) return;
+  if (!thumb || !index || !thumb.visible || !index.visible) return;
 
-  // Les deux articulations sont disponibles.
+  // Préparation de la détection du pincement pouce-index.
+const thumbPose = thumb;
+const indexPose = index;
+
+if (!thumbPose || !indexPose) return;
+
+const thumbPosition = thumbPose.getWorldPosition(new THREE.Vector3());
+const indexPosition = indexPose.getWorldPosition(new THREE.Vector3());
+
+const dx = thumbPosition.x - indexPosition.x;
+const dy = thumbPosition.y - indexPosition.y;
+const dz = thumbPosition.z - indexPosition.z;
+
+const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 }
   // Boucle d'affichage
   function animate() {
     controls.update();
-
+checkHandJoints(hand1);
+checkHandJoints(hand2);
     renderer.render(scene, camera);
   }
 
