@@ -1035,8 +1035,13 @@ if (!missionCompleted) {
 const xrRotationMatrix = new THREE.Matrix4();
 const xrClickableObjects = [resistor, led, powerConnector];
 let lastHighlightedObject = null;
+let highlightedObject1 = null;
+let highlightedObject2 = null;
 
 function selectFromController(controller) {
+  const isController1 = controller === controller1;
+  const previousSelection = isController1 ? highlightedObject1 : highlightedObject2;
+  const otherSelection = isController1 ? highlightedObject2 : highlightedObject1;
   // Calcul explicite du rayon à partir de la pose réelle du contrôleur.
   controller.updateMatrixWorld(true);
   xrRotationMatrix.identity().extractRotation(controller.matrixWorld);
@@ -1057,13 +1062,19 @@ function selectFromController(controller) {
   const component = selectedObject.userData.component;
 
   // Retour visuel immédiat dans le casque.
-  if (lastHighlightedObject && lastHighlightedObject.material && lastHighlightedObject.material.emissive) {
-    lastHighlightedObject.material.emissive.setHex(lastHighlightedObject.userData.previousEmissive || 0x000000);
+ if (previousSelection && previousSelection !== otherSelection && previousSelection.material && previousSelection.material.emissive) {
+   previousSelection.material.emissive.setHex(previousSelection.userData.previousEmissive ?? 0x000000);
   }
   if (selectedObject.material && selectedObject.material.emissive) {
-    selectedObject.userData.previousEmissive = selectedObject.material.emissive.getHex();
+    if (selectedObject !== previousSelection && selectedObject !== otherSelection) {
+  selectedObject.userData.previousEmissive = selectedObject.material.emissive.getHex();
+}
     selectedObject.material.emissive.setHex(0x33ff99);
-    lastHighlightedObject = selectedObject;
+    if (isController1) {
+  highlightedObject1 = selectedObject;
+} else {
+  highlightedObject2 = selectedObject;
+}
   }
 
   handleXRSelection(component);
