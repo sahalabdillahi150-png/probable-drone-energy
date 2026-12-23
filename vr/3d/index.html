@@ -890,10 +890,18 @@ controls.update();
       window.innerHeight
     );
   });
+function checkHandJoints(hand) {
+  const thumb = hand.joints["thumb-tip"];
+  const index = hand.joints["index-finger-tip"];
 
+  if (!thumb || !index) return;
+
+  // Les deux articulations sont disponibles.
+}
   // Boucle d'affichage
   function animate() {
     controls.update();
+
     renderer.render(scene, camera);
   }
 
