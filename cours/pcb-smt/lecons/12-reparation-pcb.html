@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Étape 12 - Réparation et validation du PCB | DEMI VR PCB</title>
+  <link rel="stylesheet" href="../../../style.css">
+
+ 
+<style>
+    .lesson-page {
+      padding: 48px 0 80px;
+    }
+
+    .lesson-container {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .lesson-back {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .lesson-hero,
+    .lesson-block,
+    .activity {
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+
+    .lesson-label {
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .component-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .component-icon {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-hero,
+      .lesson-block,
+      .activity {
+        padding: 22px;
+      }
+    }
+ 
+/* PCB pédagogique - Leçon 03 */
+.pcb-training {
+  margin: 28px 0;
+}
+
+.pcb-board {
+  background: #176b4a;
+  border: 6px solid #12382c;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 18px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  box-shadow:
+    inset 0 0 0 3px #2c9b70,
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pcb-component {
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid #d7b84a;
+  border-radius: 10px;
+  background: #20252b;
+  color: #ffffff;
+} </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../../../index.html">
+      <strong>DEMI VR PCB</strong>
+    </a>
+  </div>
+</header>
+
+<main class="lesson-page">
+  <div class="lesson-container">
+
+    <a class="lesson-back" href="../index.html">
+      ← Retour au parcours PCB / SMT
+    </a>
+
+    <section class="lesson-hero">
+
+      <p class="lesson-label">
+PCB / SMT • Niveau 1 • Étape 12      
+</p>
+
+<h1>🔧 Réparation et validation du PCB</h1>
+<p>
+ Maintenant que tu sais identifier une panne sur un PCB,
+tu vas apprendre à corriger les défauts détectés
+et à vérifier la qualité de la réparation.
+</p>
+<p>
+ Dans cette étape, tu vas apprendre à préparer le PCB hors tension,
+à corriger un défaut de soudure ou à remplacer un composant défectueux,
+puis à contrôler la réparation avant la remise sous tension.
+</p>
+
+<h2>🔧 Comment réparer et valider un PCB ?</h2>
+
+  <div class="components-grid"><article class="component-card">
+  <div class="component-icon">👁️</div>
+<h3>Préparer le PCB avant la réparation</h3>  <p>
+  Avant toute réparation, débranche l'alimentation du PCB.
+Vérifie l'absence de tension et prépare les outils adaptés.
+Identifie précisément la zone à réparer.
+</p>
+</article>
+
+ <h3>Corriger un défaut de soudure</h3>
+  <div class="component-icon">🧩</div>
+
+<p>
+  Repère les soudures défectueuses sur le PCB.
+Effectue la réparation hors tension avec des outils adaptés.
+Vérifie ensuite la qualité des soudures réalisées.
+</p>
+</article>
+
+  <article class="component-card">
+  <div class="component-icon">🔥</div>
+<h3>Remplacer un composant défectueux</h3>
+  Identifie la référence du composant défectueux.
+Hors tension, remplace-le par un composant compatible,
+en respectant son orientation et sa polarité si nécessaire.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">⚡</div>
+<h3>Contrôler la réparation au multimètre</h3>
+<p>
+Avant de remettre le PCB sous tension, utilise le multimètre
+pour vérifier la continuité des connexions réparées
+et rechercher les éventuels courts-circuits.
+</p>
+</article>
+
+<article class="component-card">
+  <div class="component-icon">✅</div>
+<h3>Valider le fonctionnement après réparation</h3>  <p>
+  Après avoir vérifié la qualité de la réparation,
+remets le PCB sous tension dans des conditions sécurisées.
+Vérifie que le circuit fonctionne conformément aux attentes.
+</p>
+</article>
+
+
+  </div>
+</section>
+
+<section class="pcb-training">
+<h2>🎯 Exercice pratique de réparation du PCB</h2>
+<p>
+ Sélectionne les étapes de réparation du PCB dans le bon ordre,
+depuis la préparation du circuit hors tension
+jusqu'à la validation de son fonctionnement.
+</p>
+
+<div class="pcb-mission">
+  🎯 Effectue l'étape de réparation demandée :
+<strong id="pcb-target">Préparer le PCB hors tension</strong>
+<p id="pcb-feedback"></p> 
+
+<div class="pcb-board">
+ <button type="button" class="pcb-component" data-ref="PRE_POWER_CHECK">
+  🔌 Préparer le PCB hors tension
+</button>
+ <button type="button" class="pcb-component" data-ref="POWER_CONNECT">
+  🔧 Corriger un défaut de soudure
+</button>
+
+  <button type="button" class="pcb-component" data-ref="POWER_ON">
+  🧩 Remplacer un composant défectueux
+</button>
+  <button type="button" class="pcb-component" data-ref="OBSERVE_CIRCUIT">
+  🔍 Contrôler la réparation au multimètre
+</button>
+  <button type="button" class="pcb-component" data-ref="TEST_SUCCESS">
+  ✅ Valider le fonctionnement après réparation
+</button>
+
+</div>
+<section class="quiz-section">
+  <h2>🎯 À toi de jouer</h2>
+
+<p>
+  Que faut-il vérifier après avoir réparé un PCB,
+avant de le remettre sous tension ?
+</p>
+<div class="quiz-choices">
+  <button type="button" data-answer="wrong">
+   Remettre immédiatement le PCB sous tension sans vérification
+  </button>
+
+  <button type="button" data-answer="correct">
+   Vérifier les soudures, la continuité et l'absence de court-circuit
+  </button>
+
+  <button type="button" data-answer="wrong">
+   Vérifier uniquement l'apparence extérieure du PCB
+  </button>
+</div>
+
+  <p id="quiz-result"></p>
+</section>
+<script>
+  const quizButtons = document.querySelectorAll(".quiz-choices button");
+  const quizResult = document.getElementById("quiz-result");
+
+  quizButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+      if (button.dataset.answer === "correct") {
+        quizResult.textContent =
+"✅ Bravo ! Avant la remise sous tension, il faut vérifier les soudures, la continuité des connexions et l'absence de court-circuit.";``
+        quizResult.style.color = "#16803c";
+      } else {
+        quizResult.textContent =
+      "❌ Pas encore ! Avant de remettre le PCB sous tension, il faut contrôler les soudures, la continuité et l'absence de court-circuit.";
+      quizResult.style.color = "#c0392b";
+}
+
+    });
+  });
+// Interaction avec les composants du PCB
+const pcbTarget = document.getElementById("pcb-target");
+const pcbFeedback = document.getElementById("pcb-feedback");
+const pcbComponents = document.querySelectorAll(".pcb-component");
+
+let currentTarget = "PRE_POWER_CHECK";
+
+pcbComponents.forEach((component) => {
+  component.addEventListener("click", () => {
+    pcbComponents.forEach((item) => {
+      item.style.background = "#20252b";
+      item.style.borderColor = "#d7b84a";
+    });
+
+    component.style.background = "#0b7a53";
+    component.style.borderColor = "#ffffff";
+
+    const reference = component.dataset.ref;
+
+    if (reference === currentTarget) {
+      pcbFeedback.textContent =
+       "✅ Bravo ! Étape de réparation validée.";
+      pcbFeedback.style.color = "#16803c";
+
+if (currentTarget === "PRE_POWER_CHECK") {
+ currentTarget = "POWER_CONNECT";
+      } else if (currentTarget === "POWER_CONNECT") {
+  currentTarget = "POWER_ON";;
+    } else if (currentTarget === "POWER_ON") {
+currentTarget = "OBSERVE_CIRCUIT";
+   } else if (currentTarget === "OBSERVE_CIRCUIT") {
+  currentTarget = "TEST_SUCCESS";
+      }else if (currentTarget === "TEST_SUCCESS") {
+  pcbFeedback.textContent =
+  "🏆 Bravo ! Tu as validé toutes les étapes de réparation et de contrôle du PCB.";
+pcbFeedback.style.color = "#16803c";
+pcbTarget.textContent = "Réparation du PCB terminée";
+  return;
+}
+      pcbTarget.textContent =
+  currentTarget === "POWER_CONNECT" ? "Corriger un défaut de soudure" :
+  currentTarget === "POWER_ON" ? "Remplacer un composant défectueux" :
+  currentTarget === "OBSERVE_CIRCUIT" ? "Contrôler la réparation au multimètre" :
+  currentTarget === "TEST_SUCCESS" ? "Valider le fonctionnement après réparation" :
+  "Préparer le PCB hors tension";
+    } else {
+      pcbFeedback.textContent =
+       "❌ Ce n'est pas l'étape attendue. Respecte l'ordre des étapes de réparation du PCB.";
+    pcbFeedback.style.color = "#c0392b";
+}
+  });
+});
+</script>
