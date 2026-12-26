@@ -823,6 +823,51 @@ let pcbGrabbedBy = null;
 // Etats independants de saisie des mains
 let hand1Grabbing = false;
 let hand2Grabbing = false;
+// Memorisation du geste precedent de chaque main
+let hand1WasClosed = false;
+let hand2WasClosed = false;
+// Memorisation du contact precedent
+let hand1WasTouching = false;
+let hand2WasTouching = false;
+// Positions de reference pour le deplacement manuel
+const grabStartWrist = new THREE.Vector3();
+const grabStartPCB = new THREE.Vector3();
+// Initialisation de la saisie manuelle du PCB
+function grabPCBWithHand(hand) {
+  if (pcbGrabbedBy !== null) return;
+
+  const wrist = hand.joints["wrist"];
+  if (!hand.visible || !wrist || !wrist.visible) return;
+
+  wrist.getWorldPosition(grabStartWrist);
+  pcbAssembly.getWorldPosition(grabStartPCB);
+
+  pcbGrabbedBy = hand;
+}
+// Deplacement manuel du PCB sans rotation
+function movePCBWithHand(hand) {
+  if (pcbGrabbedBy !== hand) return;
+
+  const wrist = hand.joints["wrist"];
+
+  if (!hand.visible || !wrist || !wrist.visible) {
+    pcbGrabbedBy = null;
+    return;
+  }
+
+  const wristPosition = wrist.getWorldPosition(new THREE.Vector3());
+  const delta = wristPosition.sub(grabStartWrist);
+  const targetPosition = grabStartPCB.clone().add(delta);
+
+  pcbAssembly.parent.worldToLocal(targetPosition);
+  pcbAssembly.position.copy(targetPosition);
+}
+// Relachement manuel du PCB
+function releasePCBWithHand(hand) {
+  if (pcbGrabbedBy !== hand) return;
+
+  pcbGrabbedBy = null;
+}
 function grabPCB(controller) {
   // Empêche les deux contrôleurs de saisir le PCB en même temps
   if (pcbGrabbedBy !== null) return;
@@ -961,8 +1006,35 @@ const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
   // Boucle d'affichage
   function animate() {
     controls.update();
+    hand1WasTouching = pcbTouchedByHand1;
+hand2WasTouching = pcbTouchedByHand2;
+hand1WasClosed = hand1Grabbing;
+hand2WasClosed = hand2Grabbing;
 checkHandJoints(hand1);
 checkHandJoints(hand2);
+// Saisie manuelle du PCB
+if (hand1Grabbing && !hand1WasClosed &&
+    (pcbTouchedByHand1 || hand1WasTouching)) {
+  grabPCBWithHand(hand1);
+}
+
+if (hand2Grabbing && !hand2WasClosed &&
+    (pcbTouchedByHand2 || hand2WasTouching)) {
+  grabPCBWithHand(hand2);
+}
+
+// Deplacement et relachement
+if (hand1Grabbing) {
+  movePCBWithHand(hand1);
+} else {
+  releasePCBWithHand(hand1);
+}
+
+if (hand2Grabbing) {
+  movePCBWithHand(hand2);
+} else {
+  releasePCBWithHand(hand2);
+}
 // Retour visuel des gestes
 if (hand1Grabbing || hand2Grabbing) {
   pcb.material.emissive.setHex(0xff8800);
