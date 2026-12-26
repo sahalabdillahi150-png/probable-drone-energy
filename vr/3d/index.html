@@ -820,7 +820,9 @@ pcbAssembly.userData.grabbable = true;
 // ===== GRAB PCB AVEC LE BOUTON GRIP =====
 
 let pcbGrabbedBy = null;
-
+// Etats independants de saisie des mains
+let hand1Grabbing = false;
+let hand2Grabbing = false;
 function grabPCB(controller) {
   // Empêche les deux contrôleurs de saisir le PCB en même temps
   if (pcbGrabbedBy !== null) return;
@@ -899,6 +901,32 @@ controls.update();
 function checkHandJoints(hand) {
   const thumb = hand.joints["thumb-tip"];
   const index = hand.joints["index-finger-tip"];
+  const middle = hand.joints["middle-finger-tip"];
+const ring = hand.joints["ring-finger-tip"];
+const pinky = hand.joints["pinky-finger-tip"];
+const wrist = hand.joints["wrist"];
+// Detection de la fermeture de la main
+let handClosed = false;
+
+if (hand.visible && wrist && middle && ring && pinky &&
+    wrist.visible && middle.visible && ring.visible && pinky.visible) {
+
+  const wristPos = wrist.getWorldPosition(new THREE.Vector3());
+
+  const middleDistance = middle.getWorldPosition(new THREE.Vector3()).distanceTo(wristPos);
+  const ringDistance = ring.getWorldPosition(new THREE.Vector3()).distanceTo(wristPos);
+  const pinkyDistance = pinky.getWorldPosition(new THREE.Vector3()).distanceTo(wristPos);
+
+  handClosed = middleDistance < 0.09 &&
+               ringDistance < 0.09 &&
+               pinkyDistance < 0.09;
+}
+// Memorisation de la fermeture de chaque main
+if (hand === hand1) {
+  hand1Grabbing = handClosed;
+} else if (hand === hand2) {
+  hand2Grabbing = handClosed;
+}
 // Detection du contact avec le PCB
 let touchingPCB = false;
 
