@@ -460,6 +460,12 @@ scene.add(pcbAssembly);
  pcb.position.set(0, 1.055, -0.95);
 
   pcbAssembly.add(pcb);
+  // Zone de contact du PCB
+pcbGeometry.computeBoundingBox();
+const pcbTouchBox = pcbGeometry.boundingBox.clone();
+// Etat du contact independant pour chaque main
+let pcbTouchedByHand1 = false;
+let pcbTouchedByHand2 = false;
 // Résistance 3D
 const resistor = new THREE.Group();
 
@@ -893,7 +899,20 @@ controls.update();
 function checkHandJoints(hand) {
   const thumb = hand.joints["thumb-tip"];
   const index = hand.joints["index-finger-tip"];
+// Detection du contact avec le PCB
+let touchingPCB = false;
 
+if (hand.visible && index && index.visible) {
+  const fingerPosition = index.getWorldPosition(new THREE.Vector3());
+  pcb.worldToLocal(fingerPosition);
+  touchingPCB = pcbTouchBox.containsPoint(fingerPosition);
+}
+
+if (hand === hand1) {
+  pcbTouchedByHand1 = touchingPCB;
+} else if (hand === hand2) {
+  pcbTouchedByHand2 = touchingPCB;
+}
   if (!thumb || !index || !thumb.visible || !index.visible) return;
 
   // Préparation de la détection du pincement pouce-index.
@@ -916,6 +935,12 @@ const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
     controls.update();
 checkHandJoints(hand1);
 checkHandJoints(hand2);
+// Retour visuel du toucher du PCB
+if (pcbTouchedByHand1 || pcbTouchedByHand2) {
+  pcb.material.emissive.setHex(0x0044ff);
+} else {
+  pcb.material.emissive.setHex(0x000000);
+}
     renderer.render(scene, camera);
   }
 
