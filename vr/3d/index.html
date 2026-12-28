@@ -871,9 +871,10 @@ rotationLastTime = performance.now();
 function stopPCBRotation() {
   pcbRotating = false;
   pcbRotationHand = null;
+  pcbRotationAxis = null;
 }
 // Axe de rotation de precision
-let pcbRotationAxis = "Y";
+let pcbRotationAxis = null;
 // Rotation libre du PCB sur les trois axes
 function updatePCBRotation() {
   if (!pcbRotating || !pcbRotationHand) return;
@@ -893,19 +894,33 @@ rotationLastTime = now;
 
 const wristPosition = wrist.getWorldPosition(new THREE.Vector3());
 const offsetX = wristPosition.x - rotationNeutralPosition.x;
+const offsetY = wristPosition.y - rotationNeutralPosition.y;
+if (Math.abs(offsetX) <= rotationDeadZone &&
+    Math.abs(offsetY) <= rotationDeadZone) {
+  pcbRotationAxis = null;
+  return;
+}
 
-if (Math.abs(offsetX) <= rotationDeadZone) return;
+if (pcbRotationAxis === null) {
+  pcbRotationAxis = Math.abs(offsetX) >= Math.abs(offsetY) ? "Y" : "X";
+}
+const activeOffset = pcbRotationAxis === "Y" ? offsetX : offsetY;
 
 const intensity = Math.min(
-  (Math.abs(offsetX) - rotationDeadZone) / 0.15,
+  Math.max(Math.abs(activeOffset) - rotationDeadZone, 0) / 0.15,
   1
 );
 
-const speed = Math.sign(offsetX) * intensity * rotationMaxSpeed;
+const speed = Math.sign(activeOffset) * intensity * rotationMaxSpeed;
 
 if (pcbRotationAxis === "Y") {
   pcbAssembly.rotateOnWorldAxis(
     new THREE.Vector3(0, 1, 0),
+    speed * dt
+  );
+} else if (pcbRotationAxis === "X") {
+  pcbAssembly.rotateOnWorldAxis(
+    new THREE.Vector3(1, 0, 0),
     speed * dt
   );
 }
