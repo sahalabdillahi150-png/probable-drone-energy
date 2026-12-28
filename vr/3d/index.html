@@ -1093,13 +1093,9 @@ if (hand2Grabbing) {
 }
 // Activation volontaire de la rotation
 if (hand1Grabbing && hand2Grabbing) {
-  if (pcbGrabbedBy === hand1 &&
-      !hand2WasClosed &&
-      (pcbTouchedByHand2 || hand2WasTouching)) {
+  if (pcbGrabbedBy === hand1) {
     startPCBRotation(hand2);
-  } else if (pcbGrabbedBy === hand2 &&
-             !hand1WasClosed &&
-             (pcbTouchedByHand1 || hand1WasTouching)) {
+  } else if (pcbGrabbedBy === hand2) {
     startPCBRotation(hand1);
   }
 } else {
