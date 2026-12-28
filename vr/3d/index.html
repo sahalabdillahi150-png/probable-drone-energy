@@ -832,6 +832,62 @@ let hand2WasTouching = false;
 // Positions de reference pour le deplacement manuel
 const grabStartWrist = new THREE.Vector3();
 const grabStartPCB = new THREE.Vector3();
+// Etats de la rotation du PCB
+let pcbRotating = false;
+const rotationStartPCB = new THREE.Quaternion();
+const rotationStartWrist = new THREE.Quaternion();
+// Main responsable de la rotation
+let pcbRotationHand = null;
+// Initialisation de la rotation manuelle
+function startPCBRotation(hand) {
+  if (pcbRotating || pcbGrabbedBy === null || pcbGrabbedBy === hand) return;
+
+  const wrist = hand.joints["wrist"];
+  if (!hand.visible || !wrist || !wrist.visible) return;
+
+  wrist.getWorldQuaternion(rotationStartWrist);
+  pcbAssembly.getWorldQuaternion(rotationStartPCB);
+
+  pcbRotationHand = hand;
+  pcbRotating = true;
+}
+// Arret de la rotation manuelle
+function stopPCBRotation() {
+  pcbRotating = false;
+  pcbRotationHand = null;
+}
+// Rotation libre du PCB sur les trois axes
+function updatePCBRotation() {
+  if (!pcbRotating || !pcbRotationHand) return;
+
+  const wrist = pcbRotationHand.joints["wrist"];
+
+  if (!pcbGrabbedBy || !pcbRotationHand.visible ||
+      !wrist || !wrist.visible) {
+    stopPCBRotation();
+    return;
+  }
+
+  const currentRotation = wrist.getWorldQuaternion(
+    new THREE.Quaternion()
+  );
+
+  const deltaRotation = currentRotation.multiply(
+    rotationStartWrist.clone().invert()
+  );
+
+  const targetRotation = deltaRotation.multiply(
+    rotationStartPCB
+  );
+
+  const parentRotation = pcbAssembly.parent.getWorldQuaternion(
+    new THREE.Quaternion()
+  );
+
+  pcbAssembly.quaternion.copy(
+    parentRotation.invert().multiply(targetRotation)
+  );
+}
 // Initialisation de la saisie manuelle du PCB
 function grabPCBWithHand(hand) {
   if (pcbGrabbedBy !== null) return;
@@ -1034,6 +1090,26 @@ if (hand2Grabbing) {
   movePCBWithHand(hand2);
 } else {
   releasePCBWithHand(hand2);
+}
+// Activation volontaire de la rotation
+if (hand1Grabbing && hand2Grabbing) {
+  if (pcbGrabbedBy === hand1 &&
+      !hand2WasClosed &&
+      (pcbTouchedByHand2 || hand2WasTouching)) {
+    startPCBRotation(hand2);
+  } else if (pcbGrabbedBy === hand2 &&
+             !hand1WasClosed &&
+             (pcbTouchedByHand1 || hand1WasTouching)) {
+    startPCBRotation(hand1);
+  }
+} else {
+  stopPCBRotation();
+}
+
+if (pcbGrabbedBy === hand1 || pcbGrabbedBy === hand2) {
+  updatePCBRotation();
+} else {
+  stopPCBRotation();
 }
 // Retour visuel des gestes
 if (hand1Grabbing || hand2Grabbing) {
