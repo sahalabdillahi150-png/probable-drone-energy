@@ -864,6 +864,8 @@ function stopPCBRotation() {
   pcbRotating = false;
   pcbRotationHand = null;
 }
+// Axe de rotation de precision
+let pcbRotationAxis = "Y";
 // Rotation libre du PCB sur les trois axes
 function updatePCBRotation() {
   if (!pcbRotating || !pcbRotationHand) return;
@@ -884,9 +886,19 @@ function updatePCBRotation() {
     rotationStartWrist.clone().invert()
   );
 
-  const targetRotation = deltaRotation.multiply(
-    rotationStartPCB
+  // Rotation limitee a un seul axe
+const angles = new THREE.Euler().setFromQuaternion(deltaRotation, "YXZ");
+
+const axisRotation = new THREE.Quaternion();
+
+if (pcbRotationAxis === "Y") {
+  axisRotation.setFromAxisAngle(
+    new THREE.Vector3(0, 1, 0),
+    angles.y
   );
+}
+
+const targetRotation = axisRotation.multiply(rotationStartPCB);
 
   const parentRotation = pcbAssembly.parent.getWorldQuaternion(
     new THREE.Quaternion()
