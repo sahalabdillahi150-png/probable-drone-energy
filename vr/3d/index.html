@@ -815,6 +815,14 @@ pcbAssembly.name = "pcbAssembly";
 pcbAssembly.attach(resistor);
 pcbAssembly.attach(led);
 pcbAssembly.attach(powerConnector);
+// Recentrage du pivot au centre du PCB
+const pcbPivotOffset = pcb.position.clone();
+
+pcbAssembly.children.forEach(child => {
+  child.position.sub(pcbPivotOffset);
+});
+
+pcbAssembly.position.add(pcbPivotOffset);
 
 pcbAssembly.userData.grabbable = true;
 // ===== GRAB PCB AVEC LE BOUTON GRIP =====
@@ -884,9 +892,10 @@ function updatePCBRotation() {
     new THREE.Quaternion()
   );
 
-  pcbAssembly.quaternion.copy(
-    parentRotation.invert().multiply(targetRotation)
-  );
+  pcbAssembly.quaternion.slerp(
+  parentRotation.invert().multiply(targetRotation),
+  0.15
+);
 }
 // Initialisation de la saisie manuelle du PCB
 function grabPCBWithHand(hand) {
