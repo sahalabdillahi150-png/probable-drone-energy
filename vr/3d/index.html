@@ -844,6 +844,11 @@ const grabStartPCB = new THREE.Vector3();
 let pcbRotating = false;
 const rotationStartPCB = new THREE.Quaternion();
 const rotationStartWrist = new THREE.Quaternion();
+// Parametres de rotation progressive
+const rotationNeutralPosition = new THREE.Vector3();
+const rotationDeadZone = 0.02;
+const rotationMaxSpeed = Math.PI / 2;
+let rotationLastTime = 0;
 // Main responsable de la rotation
 let pcbRotationHand = null;
 // Initialisation de la rotation manuelle
@@ -854,6 +859,9 @@ function startPCBRotation(hand) {
   if (!hand.visible || !wrist || !wrist.visible) return;
 
   wrist.getWorldQuaternion(rotationStartWrist);
+  // Initialisation de la commande progressive
+wrist.getWorldPosition(rotationNeutralPosition);
+rotationLastTime = performance.now();
   pcbAssembly.getWorldQuaternion(rotationStartPCB);
 
   pcbRotationHand = hand;
@@ -878,36 +886,29 @@ function updatePCBRotation() {
     return;
   }
 
-  const currentRotation = wrist.getWorldQuaternion(
-    new THREE.Quaternion()
-  );
+ // Rotation progressive selon le deplacement du poignet
+const now = performance.now();
+const dt = Math.min((now - rotationLastTime) / 1000, 0.05);
+rotationLastTime = now;
 
-  const deltaRotation = currentRotation.multiply(
-    rotationStartWrist.clone().invert()
-  );
+const wristPosition = wrist.getWorldPosition(new THREE.Vector3());
+const offsetX = wristPosition.x - rotationNeutralPosition.x;
 
-  // Rotation limitee a un seul axe
-const angles = new THREE.Euler().setFromQuaternion(deltaRotation, "YXZ");
+if (Math.abs(offsetX) <= rotationDeadZone) return;
 
-const axisRotation = new THREE.Quaternion();
+const intensity = Math.min(
+  (Math.abs(offsetX) - rotationDeadZone) / 0.15,
+  1
+);
+
+const speed = Math.sign(offsetX) * intensity * rotationMaxSpeed;
 
 if (pcbRotationAxis === "Y") {
-  axisRotation.setFromAxisAngle(
+  pcbAssembly.rotateOnWorldAxis(
     new THREE.Vector3(0, 1, 0),
-    angles.y
+    speed * dt
   );
 }
-
-const targetRotation = axisRotation.multiply(rotationStartPCB);
-
-  const parentRotation = pcbAssembly.parent.getWorldQuaternion(
-    new THREE.Quaternion()
-  );
-
-  pcbAssembly.quaternion.slerp(
-  parentRotation.invert().multiply(targetRotation),
-  0.15
-);
 }
 // Initialisation de la saisie manuelle du PCB
 function grabPCBWithHand(hand) {
