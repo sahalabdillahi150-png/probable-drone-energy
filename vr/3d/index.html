@@ -436,7 +436,49 @@ updateVRStatus("VR prête · vise Résistance, LED ou Alimentation");
 table.position.set(0, 1.00, -0.95);
 
   scene.add(table);
+// Bouton de recentrage du PCB
+const resetButton = new THREE.Mesh(
+  new THREE.BoxGeometry(0.18, 0.035, 0.09),
+  new THREE.MeshStandardMaterial({
+    color: 0x2266cc,
+    roughness: 0.5
+  })
+);
 
+resetButton.position.set(0.38, 0.06, 0);
+resetButton.name = "resetPCBButton";
+table.add(resetButton);
+// Inscription du bouton de recentrage
+const resetCanvas = document.createElement("canvas");
+resetCanvas.width = 512;
+resetCanvas.height = 256;
+
+const resetCtx = resetCanvas.getContext("2d");
+resetCtx.fillStyle = "#2266cc";
+resetCtx.fillRect(0, 0, 512, 256);
+resetCtx.fillStyle = "#ffffff";
+resetCtx.font = "bold 90px Arial";
+resetCtx.textAlign = "center";
+resetCtx.textBaseline = "middle";
+resetCtx.fillText("RESET", 256, 128);
+
+const resetLabel = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.17, 0.08),
+  new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(resetCanvas)
+  })
+);
+
+resetLabel.rotation.x = -Math.PI / 2;
+resetLabel.position.y = 0.018;
+resetButton.add(resetLabel);
+// Zone de contact du bouton RESET
+resetButton.geometry.computeBoundingBox();
+const resetTouchBox = resetButton.geometry.boundingBox.clone();
+
+// Memorisation du contact avec RESET
+let resetTouchedByHand1 = false;
+let resetTouchedByHand2 = false;
 // Ensemble PCB manipulable
 const pcbAssembly = new THREE.Group();
 scene.add(pcbAssembly);
@@ -823,6 +865,22 @@ pcbAssembly.children.forEach(child => {
 });
 
 pcbAssembly.position.add(pcbPivotOffset);
+// Memorisation de l'orientation initiale du PCB
+const pcbInitialRotation = pcbAssembly.getWorldQuaternion(
+  new THREE.Quaternion()
+);
+// Retour a l'orientation initiale du PCB
+function resetPCBRotation() {
+  stopPCBRotation();
+pcbResetLocked = true;
+  const parentRotation = pcbAssembly.parent.getWorldQuaternion(
+    new THREE.Quaternion()
+  );
+
+  pcbAssembly.quaternion.copy(
+    parentRotation.invert().multiply(pcbInitialRotation)
+  );
+}
 
 pcbAssembly.userData.grabbable = true;
 // ===== GRAB PCB AVEC LE BOUTON GRIP =====
@@ -842,6 +900,8 @@ const grabStartWrist = new THREE.Vector3();
 const grabStartPCB = new THREE.Vector3();
 // Etats de la rotation du PCB
 let pcbRotating = false;
+// Verrouillage temporaire apres recentrage
+let pcbResetLocked = false;
 const rotationStartPCB = new THREE.Quaternion();
 const rotationStartWrist = new THREE.Quaternion();
 // Parametres de rotation progressive
@@ -853,6 +913,7 @@ let rotationLastTime = 0;
 let pcbRotationHand = null;
 // Initialisation de la rotation manuelle
 function startPCBRotation(hand) {
+  if (pcbResetLocked) return;
   if (pcbRotating || pcbGrabbedBy === null || pcbGrabbedBy === hand) return;
 
   const wrist = hand.joints["wrist"];
@@ -1065,6 +1126,36 @@ if (hand === hand1) {
 } else if (hand === hand2) {
   hand2Grabbing = handClosed;
 }
+// Detection du contact avec RESET
+if (hand.visible && index && index.visible) {
+  const resetFingerPosition = index.getWorldPosition(
+    new THREE.Vector3()
+  );
+
+  resetButton.worldToLocal(resetFingerPosition);
+
+  const touchingReset = resetTouchBox.containsPoint(
+    resetFingerPosition
+  );
+
+  if (hand === hand1) {
+    if (touchingReset && !resetTouchedByHand1) {
+      resetPCBRotation();
+    }
+    resetTouchedByHand1 = touchingReset;
+  } else if (hand === hand2) {
+    if (touchingReset && !resetTouchedByHand2) {
+      resetPCBRotation();
+    }
+    resetTouchedByHand2 = touchingReset;
+  }
+} else {
+  if (hand === hand1) {
+    resetTouchedByHand1 = false;
+  } else if (hand === hand2) {
+    resetTouchedByHand2 = false;
+  }
+}
 // Detection du contact avec le PCB
 let touchingPCB = false;
 
@@ -1127,6 +1218,10 @@ if (hand2Grabbing) {
   movePCBWithHand(hand2);
 } else {
   releasePCBWithHand(hand2);
+}
+// Deverrouillage apres ouverture des deux mains
+if (!hand1Grabbing && !hand2Grabbing) {
+  pcbResetLocked = false;
 }
 // Activation volontaire de la rotation
 if (hand1Grabbing && hand2Grabbing) {
