@@ -1129,10 +1129,20 @@ function releasePCBWithHand(hand) {
 
   pcbGrabbedBy = null;
 }
+
+// Detection de proximite des controleurs VR
+function isControllerNearObject(controller, object, touchBox) {
+  const position = controller.getWorldPosition(new THREE.Vector3());
+  object.worldToLocal(position);
+
+  const zone = touchBox.clone().expandByScalar(0.05);
+  return zone.containsPoint(position);
+}
+
 function grabPCB(controller) {
   // Empêche les deux contrôleurs de saisir le PCB en même temps
   if (pcbGrabbedBy !== null) return;
-
+if (!isControllerNearObject(controller, pcb, pcbTouchBox)) return;
   pcbGrabbedBy = controller;
 
   // Attache tout l'ensemble PCB à la manette
