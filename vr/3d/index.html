@@ -1056,6 +1056,42 @@ function releaseTableWithHand(hand) {
 
   tableGrabbedBy = null;
 }
+
+// Deplacement de la table avec un controleur VR
+function moveTableWithController(controller) {
+  if (tableGrabbedBy !== controller) return;
+
+  if (tableLocked || !controller.visible) {
+    tableGrabbedBy = null;
+    return;
+  }
+
+  const position = controller.getWorldPosition(new THREE.Vector3());
+  const delta = position.sub(tableGrabStartWrist);
+  const targetPosition = tableGrabStartPosition.clone().add(delta);
+
+  targetPosition.y = Math.max(0.65, Math.min(1.30, targetPosition.y));
+
+  table.parent.worldToLocal(targetPosition);
+  table.position.copy(targetPosition);
+}
+// Saisie de la table avec un controleur VR
+function grabTableWithController(controller) {
+  if (tableLocked || tableGrabbedBy !== null) return;
+  if (pcbGrabbedBy === controller) return;
+
+  if (!isControllerNearObject(controller, table, tableTouchBox)) return;
+
+  controller.getWorldPosition(tableGrabStartWrist);
+  table.getWorldPosition(tableGrabStartPosition);
+
+  tableGrabbedBy = controller;
+}// Relachement de la table avec un controleur VR
+function releaseTableWithController(controller) {
+  if (tableGrabbedBy !== controller) return;
+
+  tableGrabbedBy = null;
+}
 // Deplacement manuel de la table
 function moveTableWithHand(hand) {
   if (tableGrabbedBy !== hand) return;
@@ -1165,20 +1201,32 @@ function releasePCB(controller) {
 }
 
 controller1.addEventListener("squeezestart", function () {
-  grabPCB(controller1);
+  if (tableGrabbedBy === controller1) return;
+  if (isControllerNearObject(controller1, pcb, pcbTouchBox)) {
+    grabPCB(controller1);
+  } else {
+    grabTableWithController(controller1);
+  }
 });
 
 controller1.addEventListener("squeezeend", function () {
   releasePCB(controller1);
+  releaseTableWithController(controller1);
 });
 
 controller2.addEventListener("squeezestart", function () {
-  grabPCB(controller2);
+  if (tableGrabbedBy === controller2) return;
+  if (isControllerNearObject(controller2, pcb, pcbTouchBox)) {
+    grabPCB(controller2);
+  } else {
+    grabTableWithController(controller2);
+  }
 });
 
 controller2.addEventListener("squeezeend", function () {
   releasePCB(controller2);
-});  
+  releaseTableWithController(controller2);
+});
   // Contrôle de la caméra à la souris
   const controls =
     new OrbitControls(camera, renderer.domElement);
@@ -1324,6 +1372,9 @@ const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
   // Boucle d'affichage
   function animate() {
     controls.update();
+    // Deplacement de la table avec les manettes VR
+moveTableWithController(controller1);
+moveTableWithController(controller2);
     hand1WasTouching = pcbTouchedByHand1;
 hand2WasTouching = pcbTouchedByHand2;
 // Memorisation du contact precedent avec la table
