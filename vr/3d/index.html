@@ -436,6 +436,39 @@ updateVRStatus("VR prête · vise Résistance, LED ou Alimentation");
 table.position.set(0, 1.00, -0.95);
 
   scene.add(table);
+  // Memorisation de l'etat initial de la table
+const tableInitialPosition = table.position.clone();
+const tableInitialRotation = table.quaternion.clone();
+const tableInitialScale = table.scale.clone();
+// Parametres de changement d'echelle de la table
+const tableMinScale = 0.75;
+const tableMaxScale = 1.50;
+let tableScaleFactor = 1.0;
+// Changement d'echelle independant de la table
+function setTableScale(factor) {
+  if (tableLocked || !Number.isFinite(factor)) return;
+
+  tableScaleFactor = Math.max(
+    tableMinScale,
+    Math.min(tableMaxScale, factor)
+  );
+
+  table.scale.set(
+    tableInitialScale.x * tableScaleFactor,
+    tableInitialScale.y,
+    tableInitialScale.z * tableScaleFactor
+  );
+}
+// Retour a la taille initiale de la table
+function resetTableScale() {
+  setTableScale(1.0);
+}
+// Zone de contact de la table
+tableGeometry.computeBoundingBox();
+const tableTouchBox = tableGeometry.boundingBox.clone();
+// Etats independants du toucher de la table
+let tableTouchedByHand1 = false;
+let tableTouchedByHand2 = false;
 // Bouton de recentrage du PCB
 const resetButton = new THREE.Mesh(
   new THREE.BoxGeometry(0.18, 0.035, 0.09),
@@ -869,6 +902,27 @@ pcbAssembly.position.add(pcbPivotOffset);
 const pcbInitialRotation = pcbAssembly.getWorldQuaternion(
   new THREE.Quaternion()
 );
+// Parametres de changement d'echelle du PCB
+const pcbInitialScale = pcbAssembly.scale.clone();
+const pcbMinScale = 0.50;
+const pcbMaxScale = 2.00;
+let pcbScaleFactor = 1.0;
+// Changement d'echelle independant du PCB
+function setPCBScale(factor) {
+  if (!Number.isFinite(factor)) return;
+
+  pcbScaleFactor = Math.max(
+    pcbMinScale,
+    Math.min(pcbMaxScale, factor)
+  );
+
+  pcbAssembly.scale.copy(pcbInitialScale)
+    .multiplyScalar(pcbScaleFactor);
+}
+// Retour a la taille initiale du PCB
+function resetPCBScale() {
+  setPCBScale(1.0);
+}
 // Retour a l'orientation initiale du PCB
 function resetPCBRotation() {
   stopPCBRotation();
@@ -886,6 +940,15 @@ pcbAssembly.userData.grabbable = true;
 // ===== GRAB PCB AVEC LE BOUTON GRIP =====
 
 let pcbGrabbedBy = null;
+// Etats independants de la saisie de la table
+let tableGrabbedBy = null;
+let tableLocked = false;
+
+const tableGrabStartWrist = new THREE.Vector3();
+const tableGrabStartPosition = new THREE.Vector3();
+// Memorisation du contact precedent avec la table
+let hand1WasTouchingTable = false;
+let hand2WasTouchingTable = false;
 // Etats independants de saisie des mains
 let hand1Grabbing = false;
 let hand2Grabbing = false;
@@ -913,6 +976,7 @@ let rotationLastTime = 0;
 let pcbRotationHand = null;
 // Initialisation de la rotation manuelle
 function startPCBRotation(hand) {
+  if (tableGrabbedBy === hand) return;
   if (pcbResetLocked) return;
   if (pcbRotating || pcbGrabbedBy === null || pcbGrabbedBy === hand) return;
 
@@ -986,8 +1050,51 @@ if (pcbRotationAxis === "Y") {
   );
 }
 }
+// Relachement manuel de la table
+function releaseTableWithHand(hand) {
+  if (tableGrabbedBy !== hand) return;
+
+  tableGrabbedBy = null;
+}
+// Deplacement manuel de la table
+function moveTableWithHand(hand) {
+  if (tableGrabbedBy !== hand) return;
+
+  const wrist = hand.joints["wrist"];
+
+  if (tableLocked || !hand.visible || !wrist || !wrist.visible) {
+    tableGrabbedBy = null;
+    return;
+  }
+
+  const wristPosition = wrist.getWorldPosition(new THREE.Vector3());
+  const delta = wristPosition.sub(tableGrabStartWrist);
+  const targetPosition = tableGrabStartPosition.clone().add(delta);
+  // Limites de hauteur de la table
+targetPosition.y = Math.max(
+  0.65,
+  Math.min(1.30, targetPosition.y)
+);
+
+  table.parent.worldToLocal(targetPosition);
+  table.position.copy(targetPosition);
+}
+// Initialisation de la saisie manuelle de la table
+function grabTableWithHand(hand) {
+  if (tableLocked || tableGrabbedBy !== null) return;
+  if (pcbGrabbedBy === hand || pcbRotationHand === hand) return;
+
+  const wrist = hand.joints["wrist"];
+  if (!hand.visible || !wrist || !wrist.visible) return;
+
+  wrist.getWorldPosition(tableGrabStartWrist);
+  table.getWorldPosition(tableGrabStartPosition);
+
+  tableGrabbedBy = hand;
+}
 // Initialisation de la saisie manuelle du PCB
 function grabPCBWithHand(hand) {
+  if (tableGrabbedBy === hand) return;
   if (pcbGrabbedBy !== null) return;
 
   const wrist = hand.joints["wrist"];
@@ -1170,6 +1277,23 @@ if (hand === hand1) {
 } else if (hand === hand2) {
   pcbTouchedByHand2 = touchingPCB;
 }
+// Detection du contact avec la table
+let touchingTable = false;
+
+if (hand.visible && index && index.visible && !touchingPCB) {
+  const tableFingerPosition = index.getWorldPosition(
+    new THREE.Vector3()
+  );
+
+  table.worldToLocal(tableFingerPosition);
+  touchingTable = tableTouchBox.containsPoint(tableFingerPosition);
+}
+
+if (hand === hand1) {
+  tableTouchedByHand1 = touchingTable && !resetTouchedByHand1;
+} else if (hand === hand2) {
+  tableTouchedByHand2 = touchingTable && !resetTouchedByHand2;
+}
   if (!thumb || !index || !thumb.visible || !index.visible) return;
 
   // Préparation de la détection du pincement pouce-index.
@@ -1192,6 +1316,9 @@ const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
     controls.update();
     hand1WasTouching = pcbTouchedByHand1;
 hand2WasTouching = pcbTouchedByHand2;
+// Memorisation du contact precedent avec la table
+hand1WasTouchingTable = tableTouchedByHand1;
+hand2WasTouchingTable = tableTouchedByHand2;
 hand1WasClosed = hand1Grabbing;
 hand2WasClosed = hand2Grabbing;
 checkHandJoints(hand1);
@@ -1206,7 +1333,30 @@ if (hand2Grabbing && !hand2WasClosed &&
     (pcbTouchedByHand2 || hand2WasTouching)) {
   grabPCBWithHand(hand2);
 }
+// Saisie manuelle de la table
+if (hand1Grabbing && !hand1WasClosed &&
+    !pcbTouchedByHand1 &&
+    (tableTouchedByHand1 || hand1WasTouchingTable)) {
+  grabTableWithHand(hand1);
+}
 
+if (hand2Grabbing && !hand2WasClosed &&
+    !pcbTouchedByHand2 &&
+    (tableTouchedByHand2 || hand2WasTouchingTable)) {
+  grabTableWithHand(hand2);
+}
+// Deplacement et relachement de la table
+if (hand1Grabbing) {
+  moveTableWithHand(hand1);
+} else {
+  releaseTableWithHand(hand1);
+}
+
+if (hand2Grabbing) {
+  moveTableWithHand(hand2);
+} else {
+  releaseTableWithHand(hand2);
+}
 // Deplacement et relachement
 if (hand1Grabbing) {
   movePCBWithHand(hand1);
@@ -1246,6 +1396,12 @@ if (hand1Grabbing || hand2Grabbing) {
   pcb.material.emissive.setHex(0x0044ff);
 } else {
   pcb.material.emissive.setHex(0x000000);
+}
+// Retour visuel du toucher de la table
+if (tableTouchedByHand1 || tableTouchedByHand2) {
+  table.material.emissive.setHex(0xaaaa00);
+} else {
+  table.material.emissive.setHex(0x000000);
 }
     renderer.render(scene, camera);
   }
@@ -1310,7 +1466,21 @@ const intersections =
     if (intersections.length > 0) {
   const selectedObject = intersections[0].object;
   const component = selectedObject.userData.component;
+if (!renderer.xr.isPresenting && selectedObject.material?.emissive) {
+  if (lastHighlightedObject !== selectedObject) {
+    if (lastHighlightedObject?.material?.emissive) {
+      lastHighlightedObject.material.emissive.setHex(
+        lastHighlightedObject.userData.previousEmissive ?? 0x000000
+      );
+    }
 
+    selectedObject.userData.previousEmissive =
+      selectedObject.material.emissive.getHex();
+
+    selectedObject.material.emissive.setHex(0x33ff99);
+    lastHighlightedObject = selectedObject;
+  }
+}
   if (component === "resistor") {
     componentIcon.textContent = "Ω";
     componentTitle.textContent = "Résistance";
@@ -1459,7 +1629,64 @@ closeInfo.addEventListener(
   function () {
     componentInfo.hidden = true;
   }
-);renderer.setAnimationLoop(animate);
+);
+
+// Commandes temporaires de test sur PC
+window.addEventListener("keydown", (event) => {
+  if (renderer.xr.isPresenting || event.repeat) return;
+
+  switch (event.key) {
+    case "1":
+      setPCBScale(pcbScaleFactor - 0.10);
+      break;
+    case "2":
+      setPCBScale(pcbScaleFactor + 0.10);
+      break;
+    case "3":
+      resetPCBScale();
+      break;
+    case "4":
+      setTableScale(tableScaleFactor - 0.10);
+      break;
+    case "5":
+      setTableScale(tableScaleFactor + 0.10);
+      break;
+    case "6":
+      resetTableScale();
+      break;case "ArrowUp":
+  if (!tableLocked) table.position.z -= 0.05;
+  break;
+
+case "ArrowDown":
+  if (!tableLocked) table.position.z += 0.05;
+  break;
+
+case "ArrowLeft":
+  if (!tableLocked) table.position.x -= 0.05;
+  break;
+
+case "ArrowRight":
+  if (!tableLocked) table.position.x += 0.05;
+  break;
+
+case "7":
+  if (!tableLocked)
+    table.position.y = Math.min(1.30, table.position.y + 0.05);
+  break;
+
+case "8":
+  if (!tableLocked)
+    table.position.y = Math.max(0.65, table.position.y - 0.05);
+  break;
+
+case "9":
+  if (!tableLocked)
+    table.position.copy(tableInitialPosition);
+  break;
+  }
+});
+
+renderer.setAnimationLoop(animate);
 </script>
 
 </body>
