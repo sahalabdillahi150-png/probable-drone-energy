@@ -569,7 +569,70 @@ function toggleTableLock() {
   );
 
   tableLockTexture.needsUpdate = true;
+}// Creation des boutons de changement d'echelle VR
+const vrScaleButtons = [];
+
+function createVRScaleButton(label, x, z, color, action) {
+  const button = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 0.035, 0.08),
+    new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: 0.5
+    })
+  );
+
+  button.position.set(x, 0.06, z);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#" + color.toString(16).padStart(6, "0");
+  ctx.fillRect(0, 0, 512, 256);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 65px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, 256, 128, 480);
+
+  const inscription = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.11, 0.07),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(canvas)
+    })
+  );
+
+  inscription.rotation.x = -Math.PI / 2;
+  inscription.position.y = 0.018;
+
+  button.add(inscription);
+  button.userData.action = action;
+
+  table.add(button);
+  vrScaleButtons.push(button);
+
+  return button;
 }
+// Commandes d'echelle du PCB
+createVRScaleButton("PCB -", -0.45, 0.27, 0x2266cc,
+  () => setPCBScale(pcbScaleFactor - 0.10));
+
+createVRScaleButton("PCB RESET", -0.30, 0.27, 0x2266cc,
+  () => resetPCBScale());
+
+createVRScaleButton("PCB +", -0.15, 0.27, 0x2266cc,
+  () => setPCBScale(pcbScaleFactor + 0.10));
+
+// Commandes d'echelle de la table
+createVRScaleButton("TABLE -", 0.05, 0.27, 0x996622,
+  () => setTableScale(tableScaleFactor - 0.10));
+
+createVRScaleButton("TABLE RESET", 0.20, 0.27, 0x996622,
+  () => resetTableScale());
+
+createVRScaleButton("TABLE +", 0.35, 0.27, 0x996622,
+  () => setTableScale(tableScaleFactor + 0.10));
 // Memorisation du contact avec RESET
 let resetTouchedByHand1 = false;
 let resetTouchedByHand2 = false;
@@ -1676,7 +1739,18 @@ function selectFromController(controller) {
   const intersections = raycaster.intersectObjects(xrClickableObjects, true);
 // Detection du bouton de verrouillage
 const lockHits = raycaster.intersectObject(tableLockButton, true);
+// Detection des boutons de changement d'echelle
+const scaleHits = raycaster.intersectObjects(vrScaleButtons, false);
 
+if (scaleHits.length > 0 &&
+    (intersections.length === 0 ||
+     scaleHits[0].distance <= intersections[0].distance) &&
+    (lockHits.length === 0 ||
+     scaleHits[0].distance <= lockHits[0].distance)) {
+
+  scaleHits[0].object.userData.action();
+  return;
+}
 if (lockHits.length > 0 &&
     (intersections.length === 0 ||
      lockHits[0].distance <= intersections[0].distance)) {
