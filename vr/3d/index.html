@@ -508,7 +508,68 @@ resetButton.add(resetLabel);
 // Zone de contact du bouton RESET
 resetButton.geometry.computeBoundingBox();
 const resetTouchBox = resetButton.geometry.boundingBox.clone();
+// Bouton de verrouillage de la table
+const tableLockButton = new THREE.Mesh(
+  new THREE.BoxGeometry(0.18, 0.035, 0.09),
+  new THREE.MeshStandardMaterial({
+    color: 0x24894e,
+    roughness: 0.5
+  })
+);
 
+tableLockButton.position.set(0.38, 0.06, 0.15);
+tableLockButton.name = "tableLockButton";
+table.add(tableLockButton);
+// Inscription du bouton de verrouillage
+const tableLockCanvas = document.createElement("canvas");
+tableLockCanvas.width = 512;
+tableLockCanvas.height = 256;
+
+const tableLockCtx = tableLockCanvas.getContext("2d");
+tableLockCtx.fillStyle = "#24894e";
+tableLockCtx.fillRect(0, 0, 512, 256);
+tableLockCtx.fillStyle = "#ffffff";
+tableLockCtx.font = "bold 65px Arial";
+tableLockCtx.textAlign = "center";
+tableLockCtx.textBaseline = "middle";
+tableLockCtx.fillText("TABLE LIBRE", 256, 128);
+
+const tableLockTexture = new THREE.CanvasTexture(tableLockCanvas);
+
+const tableLockLabel = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.17, 0.08),
+  new THREE.MeshBasicMaterial({
+    map: tableLockTexture
+  })
+);
+
+tableLockLabel.rotation.x = -Math.PI / 2;
+tableLockLabel.position.y = 0.018;
+tableLockButton.add(tableLockLabel);
+// Activation et desactivation du verrouillage
+function toggleTableLock() {
+  tableLocked = !tableLocked;
+
+  if (tableLocked) {
+    tableGrabbedBy = null;
+  }
+
+  tableLockButton.material.color.setHex(
+    tableLocked ? 0xcc3636 : 0x24894e
+  );
+
+  tableLockCtx.fillStyle = tableLocked ? "#cc3636" : "#24894e";
+  tableLockCtx.fillRect(0, 0, 512, 256);
+  tableLockCtx.fillStyle = "#ffffff";
+  tableLockCtx.font = "bold 45px Arial";
+
+  tableLockCtx.fillText(
+    tableLocked ? "TABLE VERROUILLEE" : "TABLE LIBRE",
+    256, 128, 490
+  );
+
+  tableLockTexture.needsUpdate = true;
+}
 // Memorisation du contact avec RESET
 let resetTouchedByHand1 = false;
 let resetTouchedByHand2 = false;
@@ -1613,7 +1674,15 @@ function selectFromController(controller) {
   raycaster.far = 10;
 
   const intersections = raycaster.intersectObjects(xrClickableObjects, true);
+// Detection du bouton de verrouillage
+const lockHits = raycaster.intersectObject(tableLockButton, true);
 
+if (lockHits.length > 0 &&
+    (intersections.length === 0 ||
+     lockHits[0].distance <= intersections[0].distance)) {
+  toggleTableLock();
+  return;
+}
   if (intersections.length === 0) {
     updateVRStatus("Aucun composant touché · ajuste le rayon");
     return;
